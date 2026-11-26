@@ -27,7 +27,7 @@
 
 ```xml
 <dependency>
-    <groupId>io.github.fanyiqun</groupId>
+    <groupId>io.github.yiqunfan</groupId>
     <artifactId>cubesandbox-sdk-java</artifactId>
     <version>0.8.0</version>
 </dependency>
@@ -36,15 +36,15 @@
 ### Gradle
 
 ```groovy
-implementation 'io.github.fanyiqun:cubesandbox-sdk-java:0.8.0'
+implementation 'io.github.yiqunfan:cubesandbox-sdk-java:0.8.0'
 ```
 
 ## 快速开始
 
 ```java
-import io.github.fanyiqun.cubesandbox.client.CubeSandboxClient;
-import io.github.fanyiqun.cubesandbox.model.CreateSandboxRequest;
-import io.github.fanyiqun.cubesandbox.model.Sandbox;
+import io.github.yiqunfan.cubesandbox.client.CubeSandboxClient;
+import io.github.yiqunfan.cubesandbox.model.CreateSandboxRequest;
+import io.github.yiqunfan.cubesandbox.model.Sandbox;
 
 import java.time.Duration;
 
@@ -83,7 +83,7 @@ SDK 的主次版本号直接与 CubeSandbox 服务端版本对齐：
 ## 本地构建与测试
 
 ```bash
-git clone https://github.com/fanyiqun/cubesandbox-sdk-java.git
+git clone https://github.com/yiqunfan/cubesandbox-sdk-java.git
 cd cubesandbox-sdk-java
 mvn clean test
 ```

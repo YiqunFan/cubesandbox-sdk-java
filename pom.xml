@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.fanyiqun</groupId>
+    <groupId>io.github.yiqunfan</groupId>
     <artifactId>cubesandbox-sdk-java</artifactId>
     <version>0.8.0</version>
     <packaging>jar</packaging>
@@ -109,9 +109,9 @@
                             <generatorName>java</generatorName>
                             <library>native</library>
                             <output>${project.build.directory}/generated-sources/openapi</output>
-                            <apiPackage>io.github.fanyiqun.cubesandbox.internal.generated.api</apiPackage>
-                            <modelPackage>io.github.fanyiqun.cubesandbox.internal.generated.model</modelPackage>
-                            <invokerPackage>io.github.fanyiqun.cubesandbox.internal.generated.invoker</invokerPackage>
+                            <apiPackage>io.github.yiqunfan.cubesandbox.internal.generated.api</apiPackage>
+                            <modelPackage>io.github.yiqunfan.cubesandbox.internal.generated.model</modelPackage>
+                            <invokerPackage>io.github.yiqunfan.cubesandbox.internal.generated.invoker</invokerPackage>
                             <generateApiTests>false</generateApiTests>
                             <generateModelTests>false</generateModelTests>
                             <generateApiDocumentation>false</generateApiDocumentation>

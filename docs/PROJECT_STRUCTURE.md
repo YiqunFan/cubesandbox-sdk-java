@@ -68,14 +68,14 @@ cubesandbox-sdk-java/
 └── src/
     ├── main/
     │   ├── resources/                       # 主资源目录（当前为空，保留 Maven 标准结构）
-    │   └── java/io/github/fanyiqun/cubesandbox/
+    │   └── java/io/github/yiqunfan/cubesandbox/
     │       ├── client/                      # 对外客户端入口与业务子客户端（7 个文件）
     │       ├── exception/                   # 对外统一异常体系（1 个文件）
     │       ├── internal/                    # 内部实现根目录
     │       │   └── adapter/                 # 内部执行器与双向模型适配器（6 个文件）
     │       └── model/                       # 对外稳定 DTO 与枚举（66 个文件）
     └── test/
-        └── java/io/github/fanyiqun/cubesandbox/
+        └── java/io/github/yiqunfan/cubesandbox/
             ├── CubeSandboxClientMockTest.java   # WireMock 全模块端到端契约测试
             ├── RetryAndErrorHandlingTest.java   # 校验、异常转换与 503 重试专项测试
             └── PublicApiIsolationTest.java      # 反射审计：两层隔离与 DTO 向后兼容防线
@@ -89,7 +89,7 @@ cubesandbox-sdk-java/
 
 | 文件路径 | 定位与职责说明 |
 |---|---|
-| `pom.xml` | Maven 项目核心配置（坐标 `io.github.fanyiqun:cubesandbox-sdk-java:0.8.0`，JDK 17 编译目标）；声明 Jackson、SLF4J API、JUnit 5、WireMock 依赖，并配置 `openapi-generator-maven-plugin`（`library=native`、schemaMappings、openApiNullable）在编译期生成 `internal.generated.*`。 |
+| `pom.xml` | Maven 项目核心配置（坐标 `io.github.yiqunfan:cubesandbox-sdk-java:0.8.0`，JDK 17 编译目标）；声明 Jackson、SLF4J API、JUnit 5、WireMock 依赖，并配置 `openapi-generator-maven-plugin`（`library=native`、schemaMappings、openApiNullable）在编译期生成 `internal.generated.*`。 |
 | `spec/openapi-0.8.0.yml` | CubeSandbox OpenAPI v0.8.0 原始接口契约定义，涵盖 Health、Sandboxes、Snapshots、Templates、Volumes 共 5 个模块、38 个操作。 |
 | `AGENTS.md` | 项目级开发与复查规范：约束 JDK 17+ / `HttpClient` / Jackson / `slf4j-api` 技术栈、严禁 Spring/Guava/Lombok、两层隔离与向后兼容铁律、多轮三文档工作流。 |
 | `README.md` | 英文主页文档：核心特性、环境要求、Maven/Gradle 安装坐标、Quick Start 示例、版本兼容矩阵及结构文档导航。 |
@@ -103,7 +103,7 @@ cubesandbox-sdk-java/
 
 ### 3.2 `client` 包（7 个 Java 文件）
 
-路径：`src/main/java/io/github/fanyiqun/cubesandbox/client/`
+路径：`src/main/java/io/github/yiqunfan/cubesandbox/client/`
 
 | 文件 | 职责说明 |
 |---|---|
@@ -119,7 +119,7 @@ cubesandbox-sdk-java/
 
 ### 3.3 `exception` 包（1 个 Java 文件）
 
-路径：`src/main/java/io/github/fanyiqun/cubesandbox/exception/`
+路径：`src/main/java/io/github/yiqunfan/cubesandbox/exception/`
 
 | 文件 | 职责说明 |
 |---|---|
@@ -129,7 +129,7 @@ cubesandbox-sdk-java/
 
 ### 3.4 `internal` 与 `internal.adapter` 包（6 个 Java 文件）
 
-路径：`src/main/java/io/github/fanyiqun/cubesandbox/internal/`
+路径：`src/main/java/io/github/yiqunfan/cubesandbox/internal/`
 
 | 文件 | 职责说明 |
 |---|---|
@@ -144,7 +144,7 @@ cubesandbox-sdk-java/
 
 ### 3.5 `model` 包（66 个 Java 文件）
 
-路径：`src/main/java/io/github/fanyiqun/cubesandbox/model/`
+路径：`src/main/java/io/github/yiqunfan/cubesandbox/model/`
 
 > 所有 DTO 均为普通 `public class`，禁用 `record` 与多参数 `public` 构造方法，统一提供 `builder()`、无参构造与 Getter，保障向后兼容。
 
@@ -253,7 +253,7 @@ cubesandbox-sdk-java/
 
 ### 3.6 `test` 包（3 个 Java 文件）
 
-路径：`src/test/java/io/github/fanyiqun/cubesandbox/`
+路径：`src/test/java/io/github/yiqunfan/cubesandbox/`
 
 | 文件 | 职责说明 |
 |---|---|
@@ -265,7 +265,7 @@ cubesandbox-sdk-java/
 
 ### 3.7 自动生成层映射说明（`internal.generated`）
 
-> ⚠️ 以下代码由 `pom.xml` 中的 `openapi-generator-maven-plugin` 在编译期根据 `spec/openapi-0.8.0.yml` 自动生成于 `target/generated-sources/openapi/src/main/java/io/github/fanyiqun/cubesandbox/internal/generated/`，**每次 `mvn clean` 后重新生成，严禁手动修改**。
+> ⚠️ 以下代码由 `pom.xml` 中的 `openapi-generator-maven-plugin` 在编译期根据 `spec/openapi-0.8.0.yml` 自动生成于 `target/generated-sources/openapi/src/main/java/io/github/yiqunfan/cubesandbox/internal/generated/`，**每次 `mvn clean` 后重新生成，严禁手动修改**。
 
 - **`internal.generated.api`**：`HandlersHealthApi`、`HandlersSandboxesApi`、`HandlersSnapshotsApi`、`HandlersTemplatesApi`、`HandlersVolumesApi`，分别对应门面层的 5 个业务子客户端。
 - **`internal.generated.invoker`**：`ApiClient`（封装 `java.net.http.HttpClient`、序列化 `ObjectMapper` 与请求/响应拦截器）、`ApiException`、`ApiResponse`、`Configuration`、`JSON`、`Pair`、`RFC3339DateFormat`、`ServerConfiguration`、`ServerVariable`。
@@ -282,4 +282,4 @@ cubesandbox-sdk-java/
 | **排查模板构建日志正文或特殊原始响应** | `client/TemplatesClient.java`（`getBuildLogs`）→ `internal/adapter/ApiExecutor.java`（`executeRawGet`） |
 | **排查客户端鉴权头、BaseURL 与 Jackson 配置** | `client/CubeSandboxClient.java`（`normalizeBaseUrl`、`setObjectMapper` 回写、拦截器注入 `X-API-Key` / `Authorization`） |
 | **排查 `JsonNullable` / 多态 `oneOf` / 双形态网络规则序列化问题** | `internal/adapter/SandboxAdapter.java`、`internal/adapter/TemplateAdapter.java`、`model/SandboxAutoResume.java`、`model/SandboxNetworkConfig.java`、`model/UpdateSandboxNetworkRequest.java` |
-| **核查两层隔离与向后兼容规范** | `AGENTS.md`、`src/test/java/io/github/fanyiqun/cubesandbox/PublicApiIsolationTest.java` |
+| **核查两层隔离与向后兼容规范** | `AGENTS.md`、`src/test/java/io/github/yiqunfan/cubesandbox/PublicApiIsolationTest.java` |

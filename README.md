@@ -27,7 +27,7 @@ Unofficial Java SDK for [TencentCloud CubeSandbox](https://github.com/TencentClo
 
 ```xml
 <dependency>
-    <groupId>io.github.fanyiqun</groupId>
+    <groupId>io.github.yiqunfan</groupId>
     <artifactId>cubesandbox-sdk-java</artifactId>
     <version>0.8.0</version>
 </dependency>
@@ -36,15 +36,15 @@ Unofficial Java SDK for [TencentCloud CubeSandbox](https://github.com/TencentClo
 ### Gradle
 
 ```groovy
-implementation 'io.github.fanyiqun:cubesandbox-sdk-java:0.8.0'
+implementation 'io.github.yiqunfan:cubesandbox-sdk-java:0.8.0'
 ```
 
 ## Quick Start
 
 ```java
-import io.github.fanyiqun.cubesandbox.client.CubeSandboxClient;
-import io.github.fanyiqun.cubesandbox.model.CreateSandboxRequest;
-import io.github.fanyiqun.cubesandbox.model.Sandbox;
+import io.github.yiqunfan.cubesandbox.client.CubeSandboxClient;
+import io.github.yiqunfan.cubesandbox.model.CreateSandboxRequest;
+import io.github.yiqunfan.cubesandbox.model.Sandbox;
 
 import java.time.Duration;
 
@@ -83,7 +83,7 @@ SDK major/minor versions align directly with CubeSandbox releases:
 ## Build from Source
 
 ```bash
-git clone https://github.com/fanyiqun/cubesandbox-sdk-java.git
+git clone https://github.com/yiqunfan/cubesandbox-sdk-java.git
 cd cubesandbox-sdk-java
 mvn clean test
 ```
