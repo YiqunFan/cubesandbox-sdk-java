@@ -11,14 +11,6 @@
 
     <name>CubeSandbox Java SDK</name>
     <description>Unofficial Java SDK for TencentCloud CubeSandbox OpenAPI</description>
-    <url>https://github.com/fanyiqun/cubesandbox-sdk-java</url>
-
-    <licenses>
-        <license>
-            <name>Apache License, Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
-        </license>
-    </licenses>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
