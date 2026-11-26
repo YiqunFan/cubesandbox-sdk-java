@@ -5,14 +5,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Paginated v2 sandbox listing result containing items and an optional {@code x-next-token} cursor.
+ * {@code GET /v2/sandboxes} V2 沙箱分页查询结果，封装当前页数据列表及来自响应头 {@code x-next-token} 的游标。
  */
 public class SandboxPage {
     private List<ListedSandbox> sandboxes;
     private String nextToken;
 
     /**
-     * Creates an empty {@link SandboxPage}.
+     * 创建空的 {@link SandboxPage} 实例。
      */
     public SandboxPage() {
     }
@@ -22,17 +22,17 @@ public class SandboxPage {
         this.nextToken = builder.nextToken;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return unmodifiable list of sandboxes on this page */
+    /** @return 当前页的沙箱摘要不可变列表 */
     public List<ListedSandbox> getSandboxes() {
         return sandboxes == null ? Collections.emptyList() : Collections.unmodifiableList(sandboxes);
     }
 
-    /** @return continuation cursor from {@code x-next-token}, or {@code null} on the last page */
+    /** @return 提取自响应头 {@code x-next-token} 的下一页游标；若已是最后一页则为 {@code null} */
     public String getNextToken() {
         return nextToken;
     }
@@ -58,7 +58,7 @@ public class SandboxPage {
         return "SandboxPage{sandboxes=" + sandboxes + ", nextToken='" + nextToken + "'}";
     }
 
-    /** Builder for {@link SandboxPage}. */
+    /** {@link SandboxPage} 的建造器。 */
     public static final class Builder {
         private List<ListedSandbox> sandboxes;
         private String nextToken;
@@ -66,19 +66,25 @@ public class SandboxPage {
         private Builder() {
         }
 
-        /** @param sandboxes page items @return this builder */
+        /**
+         * @param sandboxes 当前页沙箱列表
+         * @return 当前建造器
+         */
         public Builder sandboxes(List<ListedSandbox> sandboxes) {
             this.sandboxes = sandboxes;
             return this;
         }
 
-        /** @param nextToken continuation cursor @return this builder */
+        /**
+         * @param nextToken 下一页游标
+         * @return 当前建造器
+         */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
             return this;
         }
 
-        /** @return a new {@link SandboxPage} */
+        /** @return 新的 {@link SandboxPage} 实例 */
         public SandboxPage build() {
             return new SandboxPage(this);
         }

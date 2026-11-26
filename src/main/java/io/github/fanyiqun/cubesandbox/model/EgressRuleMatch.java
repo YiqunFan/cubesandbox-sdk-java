@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Match conditions for an L7 {@link EgressRule}.
+ * 七层出站规则 {@link EgressRule} 的流量匹配条件。
  */
 public class EgressRuleMatch {
     private String host;
@@ -16,7 +16,7 @@ public class EgressRuleMatch {
     private String sni;
 
     /**
-     * Creates an empty {@link EgressRuleMatch}.
+     * 创建空的 {@link EgressRuleMatch} 实例。
      */
     public EgressRuleMatch() {
     }
@@ -30,37 +30,37 @@ public class EgressRuleMatch {
         this.sni = builder.sni;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return matched HTTP Host */
+    /** @return 匹配的 HTTP Host 域名 */
     public String getHost() {
         return host;
     }
 
-    /** @return unmodifiable list of matched HTTP methods, or {@code null} */
+    /** @return 匹配的 HTTP 请求方法不可变列表，未指定时返回 {@code null} */
     public List<String> getMethod() {
         return method == null ? null : Collections.unmodifiableList(method);
     }
 
-    /** @return matched URL path */
+    /** @return 匹配的 URL 路径规则 */
     public String getPath() {
         return path;
     }
 
-    /** @return matched destination port */
+    /** @return 匹配的目标端口号 */
     public Integer getPort() {
         return port;
     }
 
-    /** @return matched URL scheme */
+    /** @return 匹配的协议（如 {@code http}、{@code https}） */
     public String getScheme() {
         return scheme;
     }
 
-    /** @return matched TLS SNI */
+    /** @return 匹配的 TLS SNI 域名 */
     public String getSni() {
         return sni;
     }
@@ -98,7 +98,7 @@ public class EgressRuleMatch {
                 '}';
     }
 
-    /** Builder for {@link EgressRuleMatch}. */
+    /** {@link EgressRuleMatch} 的建造器。 */
     public static final class Builder {
         private String host;
         private List<String> method;
@@ -110,43 +110,61 @@ public class EgressRuleMatch {
         private Builder() {
         }
 
-        /** @param host target host @return this builder */
+        /**
+         * @param host 目标 Host
+         * @return 当前建造器
+         */
         public Builder host(String host) {
             this.host = host;
             return this;
         }
 
-        /** @param method HTTP methods @return this builder */
+        /**
+         * @param method 匹配的 HTTP 方法列表
+         * @return 当前建造器
+         */
         public Builder method(List<String> method) {
             this.method = method;
             return this;
         }
 
-        /** @param path URL path @return this builder */
+        /**
+         * @param path URL 路径模式
+         * @return 当前建造器
+         */
         public Builder path(String path) {
             this.path = path;
             return this;
         }
 
-        /** @param port target port @return this builder */
+        /**
+         * @param port 目标端口号
+         * @return 当前建造器
+         */
         public Builder port(Integer port) {
             this.port = port;
             return this;
         }
 
-        /** @param scheme URL scheme @return this builder */
+        /**
+         * @param scheme URL 协议方案
+         * @return 当前建造器
+         */
         public Builder scheme(String scheme) {
             this.scheme = scheme;
             return this;
         }
 
-        /** @param sni TLS SNI @return this builder */
+        /**
+         * @param sni TLS SNI 主机名
+         * @return 当前建造器
+         */
         public Builder sni(String sni) {
             this.sni = sni;
             return this;
         }
 
-        /** @return a new {@link EgressRuleMatch} */
+        /** @return 新的 {@link EgressRuleMatch} 实例 */
         public EgressRuleMatch build() {
             return new EgressRuleMatch(this);
         }

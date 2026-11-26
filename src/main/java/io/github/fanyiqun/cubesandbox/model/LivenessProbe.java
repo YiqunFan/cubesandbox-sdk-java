@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Runtime liveness health check applied to a sandbox.
+ * 沙箱运行时存活健康检查探针配置。
  */
 public class LivenessProbe {
     private Integer failureThreshold;
@@ -14,7 +14,7 @@ public class LivenessProbe {
     private LivenessTcp tcpSocket;
 
     /**
-     * Creates an empty {@link LivenessProbe}.
+     * 创建空的 {@link LivenessProbe} 实例。
      */
     public LivenessProbe() {
     }
@@ -29,63 +29,63 @@ public class LivenessProbe {
     }
 
     /**
-     * Returns a new builder for {@link LivenessProbe}.
+     * 返回 {@link LivenessProbe} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the consecutive failure threshold before the probe fails.
+     * 返回判定探针失败所需的连续失败次数阈值。
      *
-     * @return failure threshold, or {@code null}
+     * @return 连续失败阈值，未设置时返回 {@code null}
      */
     public Integer getFailureThreshold() {
         return failureThreshold;
     }
 
     /**
-     * Returns the HTTP GET probe configuration.
+     * 返回 HTTP GET 探针配置。
      *
-     * @return HTTP GET probe, or {@code null}
+     * @return HTTP GET 探针配置，未设置时返回 {@code null}
      */
     public LivenessHttpGet getHttpGet() {
         return httpGet;
     }
 
     /**
-     * Returns the initial delay in seconds before probing begins.
+     * 返回容器启动后首次执行探测前的初始延迟时间（单位：秒）。
      *
-     * @return initial delay in seconds, or {@code null}
+     * @return 初始延迟秒数，未设置时返回 {@code null}
      */
     public Integer getInitialDelaySecond() {
         return initialDelaySecond;
     }
 
     /**
-     * Returns the probe interval in seconds.
+     * 返回相邻两次探测的执行周期（单位：秒）。
      *
-     * @return period in seconds, or {@code null}
+     * @return 探测间隔秒数，未设置时返回 {@code null}
      */
     public Integer getPeriodSecond() {
         return periodSecond;
     }
 
     /**
-     * Returns the per-probe timeout in seconds.
+     * 返回单次探测请求的超时时间（单位：秒）。
      *
-     * @return probe timeout in seconds, or {@code null}
+     * @return 单次探测超时秒数，未设置时返回 {@code null}
      */
     public Integer getProbeTimeoutSecond() {
         return probeTimeoutSecond;
     }
 
     /**
-     * Returns the TCP socket probe configuration.
+     * 返回 TCP 端口探针配置。
      *
-     * @return TCP probe, or {@code null}
+     * @return TCP 探针配置，未设置时返回 {@code null}
      */
     public LivenessTcp getTcpSocket() {
         return tcpSocket;
@@ -125,7 +125,7 @@ public class LivenessProbe {
     }
 
     /**
-     * Builder for {@link LivenessProbe}.
+     * {@link LivenessProbe} 的建造器。
      */
     public static final class Builder {
         private Integer failureThreshold;
@@ -139,10 +139,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the consecutive failure threshold.
+         * 设置连续失败次数阈值。
          *
-         * @param failureThreshold failure threshold
-         * @return this builder
+         * @param failureThreshold 失败阈值
+         * @return 当前建造器
          */
         public Builder failureThreshold(Integer failureThreshold) {
             this.failureThreshold = failureThreshold;
@@ -150,10 +150,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the HTTP GET probe configuration.
+         * 设置 HTTP GET 探针配置。
          *
-         * @param httpGet HTTP GET probe
-         * @return this builder
+         * @param httpGet HTTP GET 探针配置
+         * @return 当前建造器
          */
         public Builder httpGet(LivenessHttpGet httpGet) {
             this.httpGet = httpGet;
@@ -161,10 +161,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the initial delay in seconds before probing begins.
+         * 设置启动后首次探测的初始延迟秒数。
          *
-         * @param initialDelaySecond initial delay in seconds
-         * @return this builder
+         * @param initialDelaySecond 初始延迟（秒）
+         * @return 当前建造器
          */
         public Builder initialDelaySecond(Integer initialDelaySecond) {
             this.initialDelaySecond = initialDelaySecond;
@@ -172,10 +172,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the probe interval in seconds.
+         * 设置探测周期秒数。
          *
-         * @param periodSecond period in seconds
-         * @return this builder
+         * @param periodSecond 探测周期（秒）
+         * @return 当前建造器
          */
         public Builder periodSecond(Integer periodSecond) {
             this.periodSecond = periodSecond;
@@ -183,10 +183,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the per-probe timeout in seconds.
+         * 设置单次探测超时秒数。
          *
-         * @param probeTimeoutSecond probe timeout in seconds
-         * @return this builder
+         * @param probeTimeoutSecond 单次探测超时（秒）
+         * @return 当前建造器
          */
         public Builder probeTimeoutSecond(Integer probeTimeoutSecond) {
             this.probeTimeoutSecond = probeTimeoutSecond;
@@ -194,10 +194,10 @@ public class LivenessProbe {
         }
 
         /**
-         * Sets the TCP socket probe configuration.
+         * 设置 TCP 端口探针配置。
          *
-         * @param tcpSocket TCP probe
-         * @return this builder
+         * @param tcpSocket TCP 探针配置
+         * @return 当前建造器
          */
         public Builder tcpSocket(LivenessTcp tcpSocket) {
             this.tcpSocket = tcpSocket;
@@ -205,9 +205,9 @@ public class LivenessProbe {
         }
 
         /**
-         * Builds the {@link LivenessProbe}.
+         * 构建 {@link LivenessProbe} 实例。
          *
-         * @return a new {@link LivenessProbe}
+         * @return 新的 {@link LivenessProbe} 实例
          */
         public LivenessProbe build() {
             return new LivenessProbe(this);

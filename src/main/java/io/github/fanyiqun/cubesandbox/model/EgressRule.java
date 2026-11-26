@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * L7 egress rule combining match conditions and an action verdict.
+ * CubeSandbox 标准七层（L7）出站网络控制规则，组合匹配条件与裁决动作。
  */
 public class EgressRule {
     private String name;
@@ -11,7 +11,7 @@ public class EgressRule {
     private EgressRuleAction action;
 
     /**
-     * Creates an empty {@link EgressRule}.
+     * 创建空的 {@link EgressRule} 实例。
      */
     public EgressRule() {
     }
@@ -22,22 +22,22 @@ public class EgressRule {
         this.action = builder.action;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return human-readable label used for audit logging */
+    /** @return 便于审计日志追踪的规则名称标签 */
     public String getName() {
         return name;
     }
 
-    /** @return rule match conditions */
+    /** @return 规则匹配条件 */
     public EgressRuleMatch getMatch() {
         return match;
     }
 
-    /** @return rule action */
+    /** @return 命中规则后执行的动作 */
     public EgressRuleAction getAction() {
         return action;
     }
@@ -69,7 +69,7 @@ public class EgressRule {
                 '}';
     }
 
-    /** Builder for {@link EgressRule}. */
+    /** {@link EgressRule} 的建造器。 */
     public static final class Builder {
         private String name;
         private EgressRuleMatch match;
@@ -78,25 +78,34 @@ public class EgressRule {
         private Builder() {
         }
 
-        /** @param name rule label @return this builder */
+        /**
+         * @param name 规则标签名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @param match match conditions @return this builder */
+        /**
+         * @param match 匹配条件
+         * @return 当前建造器
+         */
         public Builder match(EgressRuleMatch match) {
             this.match = match;
             return this;
         }
 
-        /** @param action rule action @return this builder */
+        /**
+         * @param action 规则动作
+         * @return 当前建造器
+         */
         public Builder action(EgressRuleAction action) {
             this.action = action;
             return this;
         }
 
-        /** @return a new {@link EgressRule} */
+        /** @return 新的 {@link EgressRule} 实例 */
         public EgressRule build() {
             return new EgressRule(this);
         }

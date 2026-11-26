@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Structured v2 sandbox log response returned by {@code GET /v2/sandboxes/{sandboxId}/logs}.
+ * {@code GET /v2/sandboxes/{sandboxId}/logs} V2 结构化沙箱日志响应。
  */
 public class SandboxLogsV2Response {
     private List<SandboxLogEntry> logs;
 
     /**
-     * Creates an empty {@link SandboxLogsV2Response}.
+     * 创建空的 {@link SandboxLogsV2Response} 实例。
      */
     public SandboxLogsV2Response() {
     }
@@ -20,12 +20,12 @@ public class SandboxLogsV2Response {
         this.logs = builder.logs != null ? List.copyOf(builder.logs) : Collections.emptyList();
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return unmodifiable list of structured log entries */
+    /** @return 结构化日志条目不可变列表 */
     public List<SandboxLogEntry> getLogs() {
         return logs == null ? Collections.emptyList() : Collections.unmodifiableList(logs);
     }
@@ -51,20 +51,23 @@ public class SandboxLogsV2Response {
         return "SandboxLogsV2Response{logs=" + logs + '}';
     }
 
-    /** Builder for {@link SandboxLogsV2Response}. */
+    /** {@link SandboxLogsV2Response} 的建造器。 */
     public static final class Builder {
         private List<SandboxLogEntry> logs;
 
         private Builder() {
         }
 
-        /** @param logs structured log entries @return this builder */
+        /**
+         * @param logs 结构化日志条目列表
+         * @return 当前建造器
+         */
         public Builder logs(List<SandboxLogEntry> logs) {
             this.logs = logs;
             return this;
         }
 
-        /** @return a new {@link SandboxLogsV2Response} */
+        /** @return 新的 {@link SandboxLogsV2Response} 实例 */
         public SandboxLogsV2Response build() {
             return new SandboxLogsV2Response(this);
         }

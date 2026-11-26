@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Structured sandbox log entry returned by sandbox log endpoints.
+ * 沙箱日志接口（V1 {@code logEntries} 与 V2 {@code logs}）返回的结构化日志条目。
  */
 public class SandboxLogEntry {
     private OffsetDateTime timestamp;
@@ -16,7 +16,7 @@ public class SandboxLogEntry {
     private Map<String, String> fields;
 
     /**
-     * Creates an empty {@link SandboxLogEntry}.
+     * 创建空的 {@link SandboxLogEntry} 实例。
      */
     public SandboxLogEntry() {
     }
@@ -28,27 +28,27 @@ public class SandboxLogEntry {
         this.fields = builder.fields != null ? new LinkedHashMap<>(builder.fields) : null;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return entry timestamp */
+    /** @return 日志时间戳 */
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    /** @return log message */
+    /** @return 日志消息内容 */
     public String getMessage() {
         return message;
     }
 
-    /** @return log severity level */
+    /** @return 日志严重级别 */
     public LogLevel getLevel() {
         return level;
     }
 
-    /** @return unmodifiable map of structured log fields, or {@code null} */
+    /** @return 结构化扩展字段不可变映射，未设置时返回 {@code null} */
     public Map<String, String> getFields() {
         return fields == null ? null : Collections.unmodifiableMap(fields);
     }
@@ -82,7 +82,7 @@ public class SandboxLogEntry {
                 '}';
     }
 
-    /** Builder for {@link SandboxLogEntry}. */
+    /** {@link SandboxLogEntry} 的建造器。 */
     public static final class Builder {
         private OffsetDateTime timestamp;
         private String message;
@@ -92,31 +92,43 @@ public class SandboxLogEntry {
         private Builder() {
         }
 
-        /** @param timestamp timestamp @return this builder */
+        /**
+         * @param timestamp 日志时间戳
+         * @return 当前建造器
+         */
         public Builder timestamp(OffsetDateTime timestamp) {
             this.timestamp = timestamp;
             return this;
         }
 
-        /** @param message log message @return this builder */
+        /**
+         * @param message 日志消息内容
+         * @return 当前建造器
+         */
         public Builder message(String message) {
             this.message = message;
             return this;
         }
 
-        /** @param level log level @return this builder */
+        /**
+         * @param level 日志级别枚举
+         * @return 当前建造器
+         */
         public Builder level(LogLevel level) {
             this.level = level;
             return this;
         }
 
-        /** @param fields structured fields @return this builder */
+        /**
+         * @param fields 结构化扩展字段
+         * @return 当前建造器
+         */
         public Builder fields(Map<String, String> fields) {
             this.fields = fields;
             return this;
         }
 
-        /** @return a new {@link SandboxLogEntry} */
+        /** @return 新的 {@link SandboxLogEntry} 实例 */
         public SandboxLogEntry build() {
             return new SandboxLogEntry(this);
         }

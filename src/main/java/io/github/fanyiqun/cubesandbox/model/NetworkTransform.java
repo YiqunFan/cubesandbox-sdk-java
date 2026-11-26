@@ -6,13 +6,13 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Header rewrite transform in E2B-compatible per-host network rules.
+ * E2B 兼容网络规则中的请求头改写配置。
  */
 public class NetworkTransform {
     private Map<String, String> headers;
 
     /**
-     * Creates an empty {@link NetworkTransform}.
+     * 创建空的 {@link NetworkTransform} 实例。
      */
     public NetworkTransform() {
     }
@@ -21,12 +21,12 @@ public class NetworkTransform {
         this.headers = builder.headers != null ? new LinkedHashMap<>(builder.headers) : null;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return unmodifiable map of headers to inject or override, or {@code null} */
+    /** @return 需要注入或覆盖的 HTTP 请求头不可变映射，未设置时返回 {@code null} */
     public Map<String, String> getHeaders() {
         return headers == null ? null : Collections.unmodifiableMap(headers);
     }
@@ -52,20 +52,23 @@ public class NetworkTransform {
         return "NetworkTransform{headers=" + headers + '}';
     }
 
-    /** Builder for {@link NetworkTransform}. */
+    /** {@link NetworkTransform} 的建造器。 */
     public static final class Builder {
         private Map<String, String> headers;
 
         private Builder() {
         }
 
-        /** @param headers headers map @return this builder */
+        /**
+         * @param headers 请求头键值映射
+         * @return 当前建造器
+         */
         public Builder headers(Map<String, String> headers) {
             this.headers = headers;
             return this;
         }
 
-        /** @return a new {@link NetworkTransform} */
+        /** @return 新的 {@link NetworkTransform} 实例 */
         public NetworkTransform build() {
             return new NetworkTransform(this);
         }

@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Per-node template compatibility status inside {@link TemplateCompatRow}.
+ * {@link TemplateCompatRow} 中单个计算节点维度的模板兼容性详情。
  */
 public class TemplateNodeCompat {
     private String nodeId;
@@ -17,7 +17,7 @@ public class TemplateNodeCompat {
     private String currentKernelVersion;
 
     /**
-     * Creates an empty {@link TemplateNodeCompat}.
+     * 创建空的 {@link TemplateNodeCompat} 实例。
      */
     public TemplateNodeCompat() {
     }
@@ -34,52 +34,52 @@ public class TemplateNodeCompat {
         this.currentKernelVersion = builder.currentKernelVersion;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return node identifier */
+    /** @return 节点 ID */
     public String getNodeId() {
         return nodeId;
     }
 
-    /** @return node IP address */
+    /** @return 节点 IP 地址 */
     public String getNodeIp() {
         return nodeIp;
     }
 
-    /** @return compatibility status */
+    /** @return 该节点上的兼容性状态（如 {@code ok}、{@code stale}、{@code missing}、{@code unknown}） */
     public String getCompatStatus() {
         return compatStatus;
     }
 
-    /** @return bound agent version */
+    /** @return 模板副本绑定时的 Agent 版本 */
     public String getBoundAgentVersion() {
         return boundAgentVersion;
     }
 
-    /** @return bound guest image version */
+    /** @return 模板副本绑定时的 Guest Image 版本 */
     public String getBoundGuestImageVersion() {
         return boundGuestImageVersion;
     }
 
-    /** @return bound kernel version */
+    /** @return 模板副本绑定时的 Kernel 版本 */
     public String getBoundKernelVersion() {
         return boundKernelVersion;
     }
 
-    /** @return current node agent version */
+    /** @return 节点当前运行的 Agent 版本 */
     public String getCurrentAgentVersion() {
         return currentAgentVersion;
     }
 
-    /** @return current node guest image version */
+    /** @return 节点当前运行的 Guest Image 版本 */
     public String getCurrentGuestImageVersion() {
         return currentGuestImageVersion;
     }
 
-    /** @return current node kernel version */
+    /** @return 节点当前运行的 Kernel 版本 */
     public String getCurrentKernelVersion() {
         return currentKernelVersion;
     }
@@ -118,7 +118,7 @@ public class TemplateNodeCompat {
                 '}';
     }
 
-    /** Builder for {@link TemplateNodeCompat}. */
+    /** {@link TemplateNodeCompat} 的建造器。 */
     public static final class Builder {
         private String nodeId;
         private String nodeIp;
@@ -133,61 +133,88 @@ public class TemplateNodeCompat {
         private Builder() {
         }
 
-        /** @param nodeId node ID @return this builder */
+        /**
+         * @param nodeId 节点 ID
+         * @return 当前建造器
+         */
         public Builder nodeId(String nodeId) {
             this.nodeId = nodeId;
             return this;
         }
 
-        /** @param nodeIp node IP @return this builder */
+        /**
+         * @param nodeIp 节点 IP
+         * @return 当前建造器
+         */
         public Builder nodeIp(String nodeIp) {
             this.nodeIp = nodeIp;
             return this;
         }
 
-        /** @param compatStatus compatibility status @return this builder */
+        /**
+         * @param compatStatus 兼容性状态
+         * @return 当前建造器
+         */
         public Builder compatStatus(String compatStatus) {
             this.compatStatus = compatStatus;
             return this;
         }
 
-        /** @param boundAgentVersion bound agent version @return this builder */
+        /**
+         * @param boundAgentVersion 绑定 Agent 版本
+         * @return 当前建造器
+         */
         public Builder boundAgentVersion(String boundAgentVersion) {
             this.boundAgentVersion = boundAgentVersion;
             return this;
         }
 
-        /** @param boundGuestImageVersion bound guest image version @return this builder */
+        /**
+         * @param boundGuestImageVersion 绑定 Guest Image 版本
+         * @return 当前建造器
+         */
         public Builder boundGuestImageVersion(String boundGuestImageVersion) {
             this.boundGuestImageVersion = boundGuestImageVersion;
             return this;
         }
 
-        /** @param boundKernelVersion bound kernel version @return this builder */
+        /**
+         * @param boundKernelVersion 绑定 Kernel 版本
+         * @return 当前建造器
+         */
         public Builder boundKernelVersion(String boundKernelVersion) {
             this.boundKernelVersion = boundKernelVersion;
             return this;
         }
 
-        /** @param currentAgentVersion current agent version @return this builder */
+        /**
+         * @param currentAgentVersion 当前 Agent 版本
+         * @return 当前建造器
+         */
         public Builder currentAgentVersion(String currentAgentVersion) {
             this.currentAgentVersion = currentAgentVersion;
             return this;
         }
 
-        /** @param currentGuestImageVersion current guest image version @return this builder */
+        /**
+         * @param currentGuestImageVersion 当前 Guest Image 版本
+         * @return 当前建造器
+         */
         public Builder currentGuestImageVersion(String currentGuestImageVersion) {
             this.currentGuestImageVersion = currentGuestImageVersion;
             return this;
         }
 
-        /** @param currentKernelVersion current kernel version @return this builder */
+        /**
+         * @param currentKernelVersion 当前 Kernel 版本
+         * @return 当前建造器
+         */
         public Builder currentKernelVersion(String currentKernelVersion) {
             this.currentKernelVersion = currentKernelVersion;
             return this;
         }
 
-        /** @return a new {@link TemplateNodeCompat} */
+        /** @return 新的 {@link TemplateNodeCompat} 实例 */
         public TemplateNodeCompat build() {
             return new TemplateNodeCompat(this);
         }

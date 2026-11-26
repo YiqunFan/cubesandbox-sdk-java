@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for extending a sandbox TTL via {@code POST /sandboxes/{sandboxId}/refreshes}.
+ * {@code POST /sandboxes/{sandboxId}/refreshes} 延长沙箱存活时间（TTL）请求体。
  */
 public class RefreshSandboxRequest {
     private Integer duration;
 
     /**
-     * Creates an empty {@link RefreshSandboxRequest}.
+     * 创建空的 {@link RefreshSandboxRequest} 实例。
      */
     public RefreshSandboxRequest() {
     }
@@ -18,12 +18,12 @@ public class RefreshSandboxRequest {
         this.duration = builder.duration;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return duration in seconds to extend the sandbox lifetime */
+    /** @return 要延长的存活时间（单位：秒） */
     public Integer getDuration() {
         return duration;
     }
@@ -49,20 +49,23 @@ public class RefreshSandboxRequest {
         return "RefreshSandboxRequest{duration=" + duration + '}';
     }
 
-    /** Builder for {@link RefreshSandboxRequest}. */
+    /** {@link RefreshSandboxRequest} 的建造器。 */
     public static final class Builder {
         private Integer duration;
 
         private Builder() {
         }
 
-        /** @param duration duration in seconds @return this builder */
+        /**
+         * @param duration 延长存活时长（秒）
+         * @return 当前建造器
+         */
         public Builder duration(Integer duration) {
             this.duration = duration;
             return this;
         }
 
-        /** @return a new {@link RefreshSandboxRequest} */
+        /** @return 新的 {@link RefreshSandboxRequest} 实例 */
         public RefreshSandboxRequest build() {
             return new RefreshSandboxRequest(this);
         }

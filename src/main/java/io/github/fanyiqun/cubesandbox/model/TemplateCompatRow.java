@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Per-template compatibility row inside {@link TemplateCompatMatrix}.
+ * {@link TemplateCompatMatrix} 中单个模板维度的兼容性行记录。
  */
 public class TemplateCompatRow {
     private String templateId;
@@ -14,7 +14,7 @@ public class TemplateCompatRow {
     private List<TemplateNodeCompat> nodes;
 
     /**
-     * Creates an empty {@link TemplateCompatRow}.
+     * 创建空的 {@link TemplateCompatRow} 实例。
      */
     public TemplateCompatRow() {
     }
@@ -26,27 +26,27 @@ public class TemplateCompatRow {
         this.nodes = builder.nodes != null ? List.copyOf(builder.nodes) : Collections.emptyList();
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return template identifier */
+    /** @return 模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return instance type */
+    /** @return 实例规格类型 */
     public String getInstanceType() {
         return instanceType;
     }
 
-    /** @return overall compatibility status */
+    /** @return 该模板的总体兼容性状态 */
     public String getOverall() {
         return overall;
     }
 
-    /** @return unmodifiable list of per-node compatibility statuses */
+    /** @return 该模板在各节点上的兼容性状态不可变列表 */
     public List<TemplateNodeCompat> getNodes() {
         return nodes == null ? Collections.emptyList() : Collections.unmodifiableList(nodes);
     }
@@ -80,7 +80,7 @@ public class TemplateCompatRow {
                 '}';
     }
 
-    /** Builder for {@link TemplateCompatRow}. */
+    /** {@link TemplateCompatRow} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private String instanceType;
@@ -90,31 +90,43 @@ public class TemplateCompatRow {
         private Builder() {
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param instanceType instance type @return this builder */
+        /**
+         * @param instanceType 实例类型
+         * @return 当前建造器
+         */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
             return this;
         }
 
-        /** @param overall overall status @return this builder */
+        /**
+         * @param overall 总体兼容性状态
+         * @return 当前建造器
+         */
         public Builder overall(String overall) {
             this.overall = overall;
             return this;
         }
 
-        /** @param nodes node compatibility items @return this builder */
+        /**
+         * @param nodes 节点兼容性列表
+         * @return 当前建造器
+         */
         public Builder nodes(List<TemplateNodeCompat> nodes) {
             this.nodes = nodes;
             return this;
         }
 
-        /** @return a new {@link TemplateCompatRow} */
+        /** @return 新的 {@link TemplateCompatRow} 实例 */
         public TemplateCompatRow build() {
             return new TemplateCompatRow(this);
         }

@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Query parameters for listing snapshots via {@code GET /snapshots}.
+ * {@code GET /snapshots} 分页查询快照列表的请求参数。
  */
 public class ListSnapshotsRequest {
     private String sandboxId;
@@ -13,7 +13,7 @@ public class ListSnapshotsRequest {
     private String backend;
 
     /**
-     * Creates an empty {@link ListSnapshotsRequest}.
+     * 创建空的 {@link ListSnapshotsRequest} 实例。
      */
     public ListSnapshotsRequest() {
     }
@@ -26,32 +26,32 @@ public class ListSnapshotsRequest {
         this.backend = builder.backend;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return originating sandbox ID filter */
+    /** @return 按源沙箱 ID 过滤 */
     public String getSandboxId() {
         return sandboxId;
     }
 
-    /** @return maximum items per page */
+    /** @return 单页最大返回条数 */
     public Integer getLimit() {
         return limit;
     }
 
-    /** @return pagination cursor */
+    /** @return 分页游标（来自上一页响应头 {@code x-next-token}） */
     public String getNextToken() {
         return nextToken;
     }
 
-    /** @return snapshot name or ID filter */
+    /** @return 按快照名称或 ID 过滤 */
     public String getName() {
         return name;
     }
 
-    /** @return CoW backend filter ({@code "xfs"} | {@code "s3"}) */
+    /** @return 按 CoW 后端过滤（{@code "xfs"} | {@code "s3"}） */
     public String getBackend() {
         return backend;
     }
@@ -87,7 +87,7 @@ public class ListSnapshotsRequest {
                 '}';
     }
 
-    /** Builder for {@link ListSnapshotsRequest}. */
+    /** {@link ListSnapshotsRequest} 的建造器。 */
     public static final class Builder {
         private String sandboxId;
         private Integer limit;
@@ -98,37 +98,52 @@ public class ListSnapshotsRequest {
         private Builder() {
         }
 
-        /** @param sandboxId filter by originating sandbox ID @return this builder */
+        /**
+         * @param sandboxId 按源沙箱 ID 过滤
+         * @return 当前建造器
+         */
         public Builder sandboxId(String sandboxId) {
             this.sandboxId = sandboxId;
             return this;
         }
 
-        /** @param limit max items per page @return this builder */
+        /**
+         * @param limit 单页条数上限
+         * @return 当前建造器
+         */
         public Builder limit(Integer limit) {
             this.limit = limit;
             return this;
         }
 
-        /** @param nextToken pagination cursor @return this builder */
+        /**
+         * @param nextToken 分页游标
+         * @return 当前建造器
+         */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
             return this;
         }
 
-        /** @param name filter by snapshot name or ID @return this builder */
+        /**
+         * @param name 按快照名称或 ID 过滤
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @param backend filter by CoW backend @return this builder */
+        /**
+         * @param backend 按 CoW 后端过滤
+         * @return 当前建造器
+         */
         public Builder backend(String backend) {
             this.backend = backend;
             return this;
         }
 
-        /** @return a new {@link ListSnapshotsRequest} */
+        /** @return 新的 {@link ListSnapshotsRequest} 实例 */
         public ListSnapshotsRequest build() {
             return new ListSnapshotsRequest(this);
         }

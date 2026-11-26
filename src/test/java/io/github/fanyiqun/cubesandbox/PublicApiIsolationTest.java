@@ -22,7 +22,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Verifies strict two-layer isolation and backward-compatibility constraints from AGENTS.md.
+ * 架构守卫反射测试：校验项目严格遵守 {@code AGENTS.md} 中的两层隔离与向后兼容约束。
+ *
+ * <p>核心验证点包括：</p>
+ * <ul>
+ *   <li>对外包（{@code client} / {@code model} / {@code exception}）的所有公共构造器、字段、方法返回值、
+ *       入参及异常声明均不得泄漏 {@code internal.*} 或 {@code JsonNullable} 类型；</li>
+ *   <li>{@code model} 包中的对外 DTO 不得使用 Java {@code record}，且不得暴露任何多参数 {@code public} 构造方法。</li>
+ * </ul>
  */
 class PublicApiIsolationTest {
 
@@ -33,6 +40,11 @@ class PublicApiIsolationTest {
             BASE_PACKAGE + ".exception"
     );
 
+    /**
+     * 反射扫描全部对外公共类与成员签名，验证无内部类型泄漏且 DTO 满足向后兼容约束。
+     *
+     * @throws Exception 反射扫描类路径或加载类失败时抛出
+     */
     @Test
     void publicPackagesDoNotExposeInternalOrRecordTypesOrMultiArgConstructors() throws Exception {
         List<Class<?>> publicClasses = new ArrayList<>();
@@ -45,6 +57,7 @@ class PublicApiIsolationTest {
             if (!Modifier.isPublic(clazz.getModifiers())) {
                 continue;
             }
+            // 对外 DTO 向后兼容铁律：禁止使用 record（新增字段会改变规范构造器签名），且禁止暴露多参构造
             if (clazz.getPackageName().equals(BASE_PACKAGE + ".model")) {
                 assertFalse(clazz.isRecord(), "Public DTO must not be a record: " + clazz.getName());
                 for (Constructor<?> ctor : clazz.getConstructors()) {
@@ -53,6 +66,7 @@ class PublicApiIsolationTest {
                 }
             }
 
+            // 递归扫描所有 public 构造器参数、public 字段与 public 方法签名（含泛型实参与通配符边界）
             for (Constructor<?> ctor : clazz.getConstructors()) {
                 for (Type paramType : ctor.getGenericParameterTypes()) {
                     assertNoForbiddenType(paramType, "constructor " + ctor);
@@ -75,11 +89,14 @@ class PublicApiIsolationTest {
             }
         }
 
-        // Smoke-verify key entry types are present and public
+        // 冒烟确认核心入口类与统一异常类为 public 可见
         assertTrue(Modifier.isPublic(CubeSandboxClient.class.getModifiers()));
         assertTrue(Modifier.isPublic(CubeSandboxException.class.getModifiers()));
     }
 
+    /**
+     * 递归检查反射 {@link Type}（普通类、数组、泛型参数化类型、通配符）是否泄漏内部包或 {@code JsonNullable}。
+     */
     private static void assertNoForbiddenType(Type type, String location) {
         if (type instanceof Class<?> cls) {
             if (cls.isArray()) {
@@ -106,6 +123,9 @@ class PublicApiIsolationTest {
         }
     }
 
+    /**
+     * 扫描指定包在本地编译目录中的所有类（跳过 {@code package-info}）。
+     */
     private static List<Class<?>> findClasses(String packageName) throws Exception {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
         String path = packageName.replace('.', '/');

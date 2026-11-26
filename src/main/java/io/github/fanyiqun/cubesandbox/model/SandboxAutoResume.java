@@ -3,17 +3,17 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Auto-resume configuration for sandboxes using {@code autoPause}.
+ * 启用 {@code autoPause} 时的沙箱自动恢复配置。
  *
- * <p>CubeAPI accepts both a bare boolean ({@code true}) and an object form ({@code {"enabled": true}}).
- * Both forms carry the same semantic meaning.</p>
+ * <p>CubeAPI 同时兼容裸布尔值（{@code true}）与对象形式（{@code {"enabled": true}}）两种线格式，
+ * 两者业务语义一致；可通过 {@link #ofBoolean(boolean)} 或 {@link #ofObject(boolean)} 按需构造。</p>
  */
 public class SandboxAutoResume {
     private boolean enabled;
     private boolean objectForm;
 
     /**
-     * Creates an empty {@link SandboxAutoResume}.
+     * 创建空的 {@link SandboxAutoResume} 实例。
      */
     public SandboxAutoResume() {
     }
@@ -24,47 +24,47 @@ public class SandboxAutoResume {
     }
 
     /**
-     * Returns a new builder for {@link SandboxAutoResume}.
+     * 返回 {@link SandboxAutoResume} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Creates a {@link SandboxAutoResume} serialized as a bare boolean.
+     * 创建以裸布尔值形式序列化的 {@link SandboxAutoResume}。
      *
-     * @param enabled whether auto-resume is enabled
-     * @return a new {@link SandboxAutoResume}
+     * @param enabled 是否启用自动恢复
+     * @return 新的 {@link SandboxAutoResume} 实例
      */
     public static SandboxAutoResume ofBoolean(boolean enabled) {
         return builder().enabled(enabled).objectForm(false).build();
     }
 
     /**
-     * Creates a {@link SandboxAutoResume} serialized as {@code {"enabled": ...}}.
+     * 创建以对象形式 {@code {"enabled": ...}} 序列化的 {@link SandboxAutoResume}。
      *
-     * @param enabled whether auto-resume is enabled
-     * @return a new {@link SandboxAutoResume}
+     * @param enabled 是否启用自动恢复
+     * @return 新的 {@link SandboxAutoResume} 实例
      */
     public static SandboxAutoResume ofObject(boolean enabled) {
         return builder().enabled(enabled).objectForm(true).build();
     }
 
     /**
-     * Returns whether auto-resume on activity is enabled.
+     * 返回是否启用在有请求访问时自动唤醒暂停沙箱。
      *
-     * @return {@code true} if enabled
+     * @return {@code true} 表示启用
      */
     public boolean isEnabled() {
         return enabled;
     }
 
     /**
-     * Returns whether to serialize as {@code {"enabled": ...}} instead of a bare boolean.
+     * 返回序列化时是否采用 {@code {"enabled": ...}} 对象形式而非裸布尔值。
      *
-     * @return {@code true} for object form
+     * @return {@code true} 表示对象形式
      */
     public boolean isObjectForm() {
         return objectForm;
@@ -95,7 +95,7 @@ public class SandboxAutoResume {
     }
 
     /**
-     * Builder for {@link SandboxAutoResume}.
+     * {@link SandboxAutoResume} 的建造器。
      */
     public static final class Builder {
         private boolean enabled;
@@ -105,10 +105,10 @@ public class SandboxAutoResume {
         }
 
         /**
-         * Sets whether auto-resume is enabled.
+         * 设置是否启用自动恢复。
          *
-         * @param enabled whether auto-resume is enabled
-         * @return this builder
+         * @param enabled 是否启用自动恢复
+         * @return 当前建造器
          */
         public Builder enabled(boolean enabled) {
             this.enabled = enabled;
@@ -116,10 +116,10 @@ public class SandboxAutoResume {
         }
 
         /**
-         * Sets whether to serialize as an object {@code {"enabled": ...}} instead of a bare boolean.
+         * 设置是否序列化为 {@code {"enabled": ...}} 对象形式而非裸布尔值。
          *
-         * @param objectForm {@code true} for object form
-         * @return this builder
+         * @param objectForm {@code true} 表示采用对象形式
+         * @return 当前建造器
          */
         public Builder objectForm(boolean objectForm) {
             this.objectForm = objectForm;
@@ -127,9 +127,9 @@ public class SandboxAutoResume {
         }
 
         /**
-         * Builds the {@link SandboxAutoResume}.
+         * 构建 {@link SandboxAutoResume} 实例。
          *
-         * @return a new {@link SandboxAutoResume}
+         * @return 新的 {@link SandboxAutoResume} 实例
          */
         public SandboxAutoResume build() {
             return new SandboxAutoResume(this);

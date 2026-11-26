@@ -1,16 +1,16 @@
 package io.github.fanyiqun.cubesandbox.model;
 
 /**
- * Lifecycle state of a sandbox.
+ * 沙箱生命周期状态枚举。
  */
 public enum SandboxState {
-    /** Sandbox is running and ready. */
+    /** 运行中且就绪。 */
     RUNNING("running"),
-    /** Sandbox is paused. */
+    /** 已暂停（内存/磁盘状态已冻结保存）。 */
     PAUSED("paused"),
-    /** Sandbox is in the process of pausing (Cube-native state). */
+    /** 正在暂停转换中（Cube 原生中间状态）。 */
     PAUSING("pausing"),
-    /** Sandbox state is unknown / stopped / errored. */
+    /** 未知、已停止或异常状态。 */
     UNKNOWN("unknown");
 
     private final String value;
@@ -20,20 +20,20 @@ public enum SandboxState {
     }
 
     /**
-     * Returns the wire string representation of this state.
+     * 返回协议线格式中的状态字符串。
      *
-     * @return wire value
+     * @return 线格式枚举值
      */
     public String getValue() {
         return value;
     }
 
     /**
-     * Resolves a {@link SandboxState} from its wire string value.
+     * 根据协议线格式字符串解析对应的 {@link SandboxState} 枚举常量。
      *
-     * @param value wire value (may be {@code null})
-     * @return matching {@link SandboxState}, or {@code null} if {@code value} is {@code null}
-     * @throws IllegalArgumentException if {@code value} does not match any known state
+     * @param value 线格式字符串（允许为 {@code null}）
+     * @return 匹配的 {@link SandboxState}；当 {@code value} 为 {@code null} 时返回 {@code null}
+     * @throws IllegalArgumentException 当传入未知状态值时抛出
      */
     public static SandboxState fromValue(String value) {
         if (value == null) {

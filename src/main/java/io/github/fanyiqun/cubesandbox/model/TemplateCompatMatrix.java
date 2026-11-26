@@ -5,14 +5,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Template compatibility matrix returned by {@code GET /templates/compat}.
+ * {@code GET /templates/compat} 返回的全节点模板兼容性矩阵响应。
  */
 public class TemplateCompatMatrix {
     private TemplateCompatSummary summary;
     private List<TemplateCompatRow> templates;
 
     /**
-     * Creates an empty {@link TemplateCompatMatrix}.
+     * 创建空的 {@link TemplateCompatMatrix} 实例。
      */
     public TemplateCompatMatrix() {
     }
@@ -22,17 +22,17 @@ public class TemplateCompatMatrix {
         this.templates = builder.templates != null ? List.copyOf(builder.templates) : Collections.emptyList();
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return summary metrics */
+    /** @return 兼容性汇总指标 */
     public TemplateCompatSummary getSummary() {
         return summary;
     }
 
-    /** @return unmodifiable list of per-template compatibility rows */
+    /** @return 按模板分组的兼容性行不可变列表 */
     public List<TemplateCompatRow> getTemplates() {
         return templates == null ? Collections.emptyList() : Collections.unmodifiableList(templates);
     }
@@ -58,7 +58,7 @@ public class TemplateCompatMatrix {
         return "TemplateCompatMatrix{summary=" + summary + ", templates=" + templates + '}';
     }
 
-    /** Builder for {@link TemplateCompatMatrix}. */
+    /** {@link TemplateCompatMatrix} 的建造器。 */
     public static final class Builder {
         private TemplateCompatSummary summary;
         private List<TemplateCompatRow> templates;
@@ -66,19 +66,25 @@ public class TemplateCompatMatrix {
         private Builder() {
         }
 
-        /** @param summary compatibility summary @return this builder */
+        /**
+         * @param summary 汇总指标
+         * @return 当前建造器
+         */
         public Builder summary(TemplateCompatSummary summary) {
             this.summary = summary;
             return this;
         }
 
-        /** @param templates template compatibility rows @return this builder */
+        /**
+         * @param templates 模板兼容性行列表
+         * @return 当前建造器
+         */
         public Builder templates(List<TemplateCompatRow> templates) {
             this.templates = templates;
             return this;
         }
 
-        /** @return a new {@link TemplateCompatMatrix} */
+        /** @return 新的 {@link TemplateCompatMatrix} 实例 */
         public TemplateCompatMatrix build() {
             return new TemplateCompatMatrix(this);
         }

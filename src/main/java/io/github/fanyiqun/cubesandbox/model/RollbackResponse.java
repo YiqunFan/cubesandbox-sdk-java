@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Response returned by {@code POST /sandboxes/{sandboxId}/rollback}.
+ * {@code POST /sandboxes/{sandboxId}/rollback} 回滚操作响应。
  */
 public class RollbackResponse {
     private String operationId;
@@ -12,7 +12,7 @@ public class RollbackResponse {
     private String status;
 
     /**
-     * Creates an empty {@link RollbackResponse}.
+     * 创建空的 {@link RollbackResponse} 实例。
      */
     public RollbackResponse() {
     }
@@ -24,27 +24,27 @@ public class RollbackResponse {
         this.status = builder.status;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return rollback operation ID */
+    /** @return 回滚操作唯一流水号 */
     public String getOperationId() {
         return operationId;
     }
 
-    /** @return sandbox ID */
+    /** @return 目标沙箱 ID */
     public String getSandboxId() {
         return sandboxId;
     }
 
-    /** @return snapshot ID */
+    /** @return 回滚到的快照 ID */
     public String getSnapshotId() {
         return snapshotId;
     }
 
-    /** @return rollback status */
+    /** @return 回滚执行状态 */
     public String getStatus() {
         return status;
     }
@@ -78,7 +78,7 @@ public class RollbackResponse {
                 '}';
     }
 
-    /** Builder for {@link RollbackResponse}. */
+    /** {@link RollbackResponse} 的建造器。 */
     public static final class Builder {
         private String operationId;
         private String sandboxId;
@@ -88,31 +88,43 @@ public class RollbackResponse {
         private Builder() {
         }
 
-        /** @param operationId operation ID @return this builder */
+        /**
+         * @param operationId 回滚操作 ID
+         * @return 当前建造器
+         */
         public Builder operationId(String operationId) {
             this.operationId = operationId;
             return this;
         }
 
-        /** @param sandboxId sandbox ID @return this builder */
+        /**
+         * @param sandboxId 沙箱 ID
+         * @return 当前建造器
+         */
         public Builder sandboxId(String sandboxId) {
             this.sandboxId = sandboxId;
             return this;
         }
 
-        /** @param snapshotId snapshot ID @return this builder */
+        /**
+         * @param snapshotId 快照 ID
+         * @return 当前建造器
+         */
         public Builder snapshotId(String snapshotId) {
             this.snapshotId = snapshotId;
             return this;
         }
 
-        /** @param status status @return this builder */
+        /**
+         * @param status 回滚状态
+         * @return 当前建造器
+         */
         public Builder status(String status) {
             this.status = status;
             return this;
         }
 
-        /** @return a new {@link RollbackResponse} */
+        /** @return 新的 {@link RollbackResponse} 实例 */
         public RollbackResponse build() {
             return new RollbackResponse(this);
         }

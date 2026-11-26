@@ -7,7 +7,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Request body for creating a sandbox via {@code POST /sandboxes}.
+ * {@code POST /sandboxes} 创建沙箱请求体。
+ *
+ * <p>必须通过 {@link Builder#templateId(String)} 指定模板 ID 或别名，其余参数均为可选。</p>
  */
 public class CreateSandboxRequest {
     private String templateId;
@@ -29,7 +31,7 @@ public class CreateSandboxRequest {
     private List<SandboxVolumeMount> volumeMounts;
 
     /**
-     * Creates an empty {@link CreateSandboxRequest}.
+     * 创建空的 {@link CreateSandboxRequest} 实例。
      */
     public CreateSandboxRequest() {
     }
@@ -54,92 +56,92 @@ public class CreateSandboxRequest {
         this.volumeMounts = builder.volumeMounts != null ? List.copyOf(builder.volumeMounts) : null;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return template identifier or alias */
+    /** @return 模板 ID 或别名（必填） */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return idle TTL in seconds */
+    /** @return 沙箱空闲超时时长（单位：秒） */
     public Integer getTimeout() {
         return timeout;
     }
 
-    /** @return whether public internet access is allowed */
+    /** @return 是否允许沙箱访问公网 */
     public Boolean getAllowInternetAccess() {
         return allowInternetAccess;
     }
 
-    /** @return whether to pause instead of killing on timeout */
+    /** @return 超时后是否暂停沙箱而非直接销毁 */
     public Boolean getAutoPause() {
         return autoPause;
     }
 
-    /** @return auto-resume configuration */
+    /** @return 自动恢复配置 */
     public SandboxAutoResume getAutoResume() {
         return autoResume;
     }
 
-    /** @return CoW backend ({@code "xfs"} | {@code "s3"}) */
+    /** @return CoW 存储后端类型（{@code "xfs"} 或 {@code "s3"}） */
     public String getBackend() {
         return backend;
     }
 
-    /** @return unmodifiable list of target node IDs/IPs, or {@code null} */
+    /** @return 目标调度节点 ID/IP 不可变列表，未设置时返回 {@code null} */
     public List<String> getDistributionScope() {
         return distributionScope == null ? null : Collections.unmodifiableList(distributionScope);
     }
 
-    /** @return unmodifiable map of environment variables, or {@code null} */
+    /** @return 注入容器的环境变量不可变映射，未设置时返回 {@code null} */
     public Map<String, String> getEnvVars() {
         return envVars == null ? null : Collections.unmodifiableMap(envVars);
     }
 
-    /** @return liveness probe configuration */
+    /** @return 存活健康检查探针配置 */
     public LivenessProbe getLivenessProbe() {
         return livenessProbe;
     }
 
-    /** @return lifecycle configuration */
+    /** @return 沙箱生命周期配置 */
     public SandboxLifecycleConfig getLifecycle() {
         return lifecycle;
     }
 
-    /** @return unmodifiable MCP server configuration map, or {@code null} */
+    /** @return MCP 服务配置不可变映射，未设置时返回 {@code null} */
     public Map<String, Object> getMcp() {
         return mcp == null ? null : Collections.unmodifiableMap(mcp);
     }
 
-    /** @return unmodifiable metadata map, or {@code null} */
+    /** @return 沙箱自定义元数据不可变映射，未设置时返回 {@code null} */
     public Map<String, String> getMetadata() {
         return metadata == null ? null : Collections.unmodifiableMap(metadata);
     }
 
-    /** @return network configuration */
+    /** @return 出/入口网络策略配置 */
     public SandboxNetworkConfig getNetwork() {
         return network;
     }
 
-    /** @return restart backoff configuration */
+    /** @return 重启退避策略配置 */
     public RestartBackoff getRestartBackoff() {
         return restartBackoff;
     }
 
-    /** @return restart policy ({@code "Never"}, {@code "OnFailure"}, or {@code "Always"}) */
+    /** @return 重启策略（{@code "Never"}、{@code "OnFailure"} 或 {@code "Always"}） */
     public String getRestartPolicy() {
         return restartPolicy;
     }
 
-    /** @return whether envd access token security is enabled */
+    /** @return 是否启用 {@code envd} 访问令牌安全校验 */
     public Boolean getSecure() {
         return secure;
     }
 
-    /** @return unmodifiable list of volume mounts, or {@code null} */
+    /** @return 持久化卷挂载列表（不可变），未设置时返回 {@code null} */
     public List<SandboxVolumeMount> getVolumeMounts() {
         return volumeMounts == null ? null : Collections.unmodifiableList(volumeMounts);
     }
@@ -188,7 +190,7 @@ public class CreateSandboxRequest {
                 '}';
     }
 
-    /** Builder for {@link CreateSandboxRequest}. */
+    /** {@link CreateSandboxRequest} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private Integer timeout;
@@ -211,115 +213,174 @@ public class CreateSandboxRequest {
         private Builder() {
         }
 
-        /** @param templateId template identifier or alias (required) @return this builder */
+        /**
+         * @param templateId 模板 ID 或别名（必填）
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param timeout idle TTL in seconds @return this builder */
+        /**
+         * @param timeout 空闲超时时长（秒）
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @param allowInternetAccess allow public internet access @return this builder */
+        /**
+         * @param allowInternetAccess 是否允许公网访问
+         * @return 当前建造器
+         */
         public Builder allowInternetAccess(Boolean allowInternetAccess) {
             this.allowInternetAccess = allowInternetAccess;
             return this;
         }
 
-        /** @param autoPause pause instead of killing on timeout @return this builder */
+        /**
+         * @param autoPause 超时后是否暂停而非销毁
+         * @return 当前建造器
+         */
         public Builder autoPause(Boolean autoPause) {
             this.autoPause = autoPause;
             return this;
         }
 
-        /** @param autoResume bare-boolean auto-resume flag @return this builder */
+        /**
+         * @param autoResume 裸布尔值形式的自动恢复开关
+         * @return 当前建造器
+         */
         public Builder autoResume(Boolean autoResume) {
             this.autoResume = autoResume == null ? null : SandboxAutoResume.ofBoolean(autoResume);
             return this;
         }
 
-        /** @param autoResume auto-resume configuration @return this builder */
+        /**
+         * @param autoResume 自动恢复配置对象
+         * @return 当前建造器
+         */
         public Builder autoResume(SandboxAutoResume autoResume) {
             this.autoResume = autoResume;
             return this;
         }
 
-        /** @param backend CoW backend ({@code "xfs"} | {@code "s3"}) @return this builder */
+        /**
+         * @param backend CoW 后端（{@code "xfs"} | {@code "s3"}）
+         * @return 当前建造器
+         */
         public Builder backend(String backend) {
             this.backend = backend;
             return this;
         }
 
-        /** @param distributionScope target node IDs/IPs @return this builder */
+        /**
+         * @param distributionScope 目标调度节点 ID/IP 列表
+         * @return 当前建造器
+         */
         public Builder distributionScope(List<String> distributionScope) {
             this.distributionScope = distributionScope;
             return this;
         }
 
-        /** @param envVars environment variables @return this builder */
+        /**
+         * @param envVars 环境变量映射
+         * @return 当前建造器
+         */
         public Builder envVars(Map<String, String> envVars) {
             this.envVars = envVars;
             return this;
         }
 
-        /** @param livenessProbe liveness probe configuration @return this builder */
+        /**
+         * @param livenessProbe 存活探针配置
+         * @return 当前建造器
+         */
         public Builder livenessProbe(LivenessProbe livenessProbe) {
             this.livenessProbe = livenessProbe;
             return this;
         }
 
-        /** @param lifecycle lifecycle configuration @return this builder */
+        /**
+         * @param lifecycle 生命周期配置
+         * @return 当前建造器
+         */
         public Builder lifecycle(SandboxLifecycleConfig lifecycle) {
             this.lifecycle = lifecycle;
             return this;
         }
 
-        /** @param mcp MCP server map @return this builder */
+        /**
+         * @param mcp MCP 服务配置映射
+         * @return 当前建造器
+         */
         public Builder mcp(Map<String, Object> mcp) {
             this.mcp = mcp;
             return this;
         }
 
-        /** @param metadata sandbox metadata @return this builder */
+        /**
+         * @param metadata 沙箱元数据映射
+         * @return 当前建造器
+         */
         public Builder metadata(Map<String, String> metadata) {
             this.metadata = metadata;
             return this;
         }
 
-        /** @param network network policy configuration @return this builder */
+        /**
+         * @param network 网络策略配置
+         * @return 当前建造器
+         */
         public Builder network(SandboxNetworkConfig network) {
             this.network = network;
             return this;
         }
 
-        /** @param restartBackoff restart backoff configuration @return this builder */
+        /**
+         * @param restartBackoff 重启退避配置
+         * @return 当前建造器
+         */
         public Builder restartBackoff(RestartBackoff restartBackoff) {
             this.restartBackoff = restartBackoff;
             return this;
         }
 
-        /** @param restartPolicy restart policy @return this builder */
+        /**
+         * @param restartPolicy 重启策略
+         * @return 当前建造器
+         */
         public Builder restartPolicy(String restartPolicy) {
             this.restartPolicy = restartPolicy;
             return this;
         }
 
-        /** @param secure envd access token security flag @return this builder */
+        /**
+         * @param secure 是否启用 envd 访问令牌安全校验
+         * @return 当前建造器
+         */
         public Builder secure(Boolean secure) {
             this.secure = secure;
             return this;
         }
 
-        /** @param volumeMounts volume mounts @return this builder */
+        /**
+         * @param volumeMounts 卷挂载配置列表
+         * @return 当前建造器
+         */
         public Builder volumeMounts(List<SandboxVolumeMount> volumeMounts) {
             this.volumeMounts = volumeMounts;
             return this;
         }
 
-        /** @return a new {@link CreateSandboxRequest} */
+        /**
+         * 构建 {@link CreateSandboxRequest} 实例。
+         *
+         * @return 新的 {@link CreateSandboxRequest} 实例
+         * @throws IllegalArgumentException 当必填的 {@code templateId} 为 null 或空白时抛出
+         */
         public CreateSandboxRequest build() {
             if (templateId == null || templateId.isBlank()) {
                 throw new IllegalArgumentException("templateId must not be null or blank");

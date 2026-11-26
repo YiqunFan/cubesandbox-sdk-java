@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Verdict and optional audit/credential-injection actions for an {@link EgressRule}.
+ * 七层出站规则 {@link EgressRule} 的裁决与附加动作（审计、凭据注入）。
  */
 public class EgressRuleAction {
     private Boolean allow;
@@ -13,7 +13,7 @@ public class EgressRuleAction {
     private List<EgressRuleInject> inject;
 
     /**
-     * Creates an empty {@link EgressRuleAction}.
+     * 创建空的 {@link EgressRuleAction} 实例。
      */
     public EgressRuleAction() {
     }
@@ -24,22 +24,22 @@ public class EgressRuleAction {
         this.inject = builder.inject != null ? List.copyOf(builder.inject) : null;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return whether matching traffic is allowed */
+    /** @return 是否放行匹配的出站流量 */
     public Boolean getAllow() {
         return allow;
     }
 
-    /** @return audit level ({@code "full"}, {@code "metadata"}, or {@code "none"}) */
+    /** @return 审计日志级别（{@code "full"}、{@code "metadata"} 或 {@code "none"}） */
     public String getAudit() {
         return audit;
     }
 
-    /** @return unmodifiable list of credential injections, or {@code null} */
+    /** @return 出站请求头凭据注入规则不可变列表，未设置时返回 {@code null} */
     public List<EgressRuleInject> getInject() {
         return inject == null ? null : Collections.unmodifiableList(inject);
     }
@@ -71,7 +71,7 @@ public class EgressRuleAction {
                 '}';
     }
 
-    /** Builder for {@link EgressRuleAction}. */
+    /** {@link EgressRuleAction} 的建造器。 */
     public static final class Builder {
         private Boolean allow;
         private String audit;
@@ -80,25 +80,34 @@ public class EgressRuleAction {
         private Builder() {
         }
 
-        /** @param allow allow or deny flag @return this builder */
+        /**
+         * @param allow 是否允许通过
+         * @return 当前建造器
+         */
         public Builder allow(Boolean allow) {
             this.allow = allow;
             return this;
         }
 
-        /** @param audit audit level @return this builder */
+        /**
+         * @param audit 审计日志级别
+         * @return 当前建造器
+         */
         public Builder audit(String audit) {
             this.audit = audit;
             return this;
         }
 
-        /** @param inject credential injections @return this builder */
+        /**
+         * @param inject 凭据注入规则列表
+         * @return 当前建造器
+         */
         public Builder inject(List<EgressRuleInject> inject) {
             this.inject = inject;
             return this;
         }
 
-        /** @return a new {@link EgressRuleAction} */
+        /** @return 新的 {@link EgressRuleAction} 实例 */
         public EgressRuleAction build() {
             return new EgressRuleAction(this);
         }

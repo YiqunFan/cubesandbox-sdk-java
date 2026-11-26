@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for creating a persistent volume via {@code POST /volumes}.
+ * {@code POST /volumes} 创建持久化卷请求体。
  */
 public class CreateVolumeRequest {
     private String driver;
     private String name;
 
     /**
-     * Creates an empty {@link CreateVolumeRequest}.
+     * 创建空的 {@link CreateVolumeRequest} 实例。
      */
     public CreateVolumeRequest() {
     }
@@ -20,17 +20,17 @@ public class CreateVolumeRequest {
         this.name = builder.name;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return volume plugin/driver name */
+    /** @return 存储卷插件/驱动名称 */
     public String getDriver() {
         return driver;
     }
 
-    /** @return volume name */
+    /** @return 持久化卷名称 */
     public String getName() {
         return name;
     }
@@ -56,7 +56,7 @@ public class CreateVolumeRequest {
         return "CreateVolumeRequest{driver='" + driver + "', name='" + name + "'}";
     }
 
-    /** Builder for {@link CreateVolumeRequest}. */
+    /** {@link CreateVolumeRequest} 的建造器。 */
     public static final class Builder {
         private String driver;
         private String name;
@@ -64,19 +64,25 @@ public class CreateVolumeRequest {
         private Builder() {
         }
 
-        /** @param driver volume driver @return this builder */
+        /**
+         * @param driver 卷驱动名称
+         * @return 当前建造器
+         */
         public Builder driver(String driver) {
             this.driver = driver;
             return this;
         }
 
-        /** @param name volume name @return this builder */
+        /**
+         * @param name 卷名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @return a new {@link CreateVolumeRequest} */
+        /** @return 新的 {@link CreateVolumeRequest} 实例 */
         public CreateVolumeRequest build() {
             return new CreateVolumeRequest(this);
         }

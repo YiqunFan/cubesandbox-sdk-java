@@ -88,6 +88,10 @@ cd cubesandbox-sdk-java
 mvn clean test
 ```
 
+## 相关文档
+
+- [项目结构与文件索引](docs/PROJECT_STRUCTURE.md) —— 仓库目录树、两层隔离架构、全量文件职责清单与快速定位指南。
+
 ## 开源协议
 
 本项目基于 Apache-2.0 协议开源，详情请参阅 [LICENSE](LICENSE)。

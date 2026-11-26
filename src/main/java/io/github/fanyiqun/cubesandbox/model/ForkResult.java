@@ -3,14 +3,17 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * One element of a {@code fork} response: either {@link #getSandbox()} or {@link #getError()} is present.
+ * {@code POST /sandboxes/{sandboxId}/fork} 批量分叉结果中的单项条目。
+ *
+ * <p>由于批量分叉支持部分成功，每个元素要么通过 {@link #getSandbox()} 携带新建沙箱信息，
+ * 要么通过 {@link #getError()} 携带失败原因；可直接调用 {@link #isSuccess()} 判断单项状态。</p>
  */
 public class ForkResult {
     private Sandbox sandbox;
     private ForkError error;
 
     /**
-     * Creates an empty {@link ForkResult}.
+     * 创建空的 {@link ForkResult} 实例。
      */
     public ForkResult() {
     }
@@ -20,22 +23,22 @@ public class ForkResult {
         this.error = builder.error;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return forked sandbox info if this fork succeeded, otherwise {@code null} */
+    /** @return 分叉成功时的沙箱连接信息；若该项失败则返回 {@code null} */
     public Sandbox getSandbox() {
         return sandbox;
     }
 
-    /** @return per-fork error if this fork failed, otherwise {@code null} */
+    /** @return 分叉失败时的错误信息；若该项成功则返回 {@code null} */
     public ForkError getError() {
         return error;
     }
 
-    /** @return {@code true} if {@link #getSandbox()} is non-null and {@link #getError()} is {@code null} */
+    /** @return 当 {@link #getSandbox()} 非空且 {@link #getError()} 为空时返回 {@code true} */
     public boolean isSuccess() {
         return sandbox != null && error == null;
     }
@@ -61,7 +64,7 @@ public class ForkResult {
         return "ForkResult{sandbox=" + sandbox + ", error=" + error + '}';
     }
 
-    /** Builder for {@link ForkResult}. */
+    /** {@link ForkResult} 的建造器。 */
     public static final class Builder {
         private Sandbox sandbox;
         private ForkError error;
@@ -69,19 +72,25 @@ public class ForkResult {
         private Builder() {
         }
 
-        /** @param sandbox forked sandbox @return this builder */
+        /**
+         * @param sandbox 分叉成功的沙箱
+         * @return 当前建造器
+         */
         public Builder sandbox(Sandbox sandbox) {
             this.sandbox = sandbox;
             return this;
         }
 
-        /** @param error fork error @return this builder */
+        /**
+         * @param error 分叉失败的错误信息
+         * @return 当前建造器
+         */
         public Builder error(ForkError error) {
             this.error = error;
             return this;
         }
 
-        /** @return a new {@link ForkResult} */
+        /** @return 新的 {@link ForkResult} 实例 */
         public ForkResult build() {
             return new ForkResult(this);
         }

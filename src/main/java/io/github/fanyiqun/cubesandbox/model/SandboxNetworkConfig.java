@@ -7,10 +7,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Network configuration for sandbox egress and ingress control.
+ * 沙箱出站与入站网络策略配置。
  *
- * <p>Supports either CubeSandbox canonical ordered L7 {@link #getRules()} or E2B-compatible per-host
- * {@link #getHostRules()}.</p>
+ * <p>在高级规则配置上同时支持两种形态：CubeSandbox 规范的有序 L7 规则列表 {@link #getRules()}，
+ * 以及 E2B 兼容的按 Host 键分组改写规则 {@link #getHostRules()}。</p>
  */
 public class SandboxNetworkConfig {
     private List<String> allowOut;
@@ -21,7 +21,7 @@ public class SandboxNetworkConfig {
     private Map<String, List<NetworkHostRule>> hostRules;
 
     /**
-     * Creates an empty {@link SandboxNetworkConfig}.
+     * 创建空的 {@link SandboxNetworkConfig} 实例。
      */
     public SandboxNetworkConfig() {
     }
@@ -44,37 +44,37 @@ public class SandboxNetworkConfig {
         return copy;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return allowed outbound CIDRs/domains */
+    /** @return 允许出站访问的 CIDR 网段或域名列表 */
     public List<String> getAllowOut() {
         return allowOut == null ? null : Collections.unmodifiableList(allowOut);
     }
 
-    /** @return whether public inbound traffic is allowed */
+    /** @return 是否允许公网入站流量访问沙箱 */
     public Boolean getAllowPublicTraffic() {
         return allowPublicTraffic;
     }
 
-    /** @return denied outbound CIDRs/domains */
+    /** @return 拒绝出站访问的 CIDR 网段或域名列表 */
     public List<String> getDenyOut() {
         return denyOut == null ? null : Collections.unmodifiableList(denyOut);
     }
 
-    /** @return host authority forwarded by CubeProxy */
+    /** @return CubeProxy 转发请求时伪装/替换的 Host 头 */
     public String getMaskRequestHost() {
         return maskRequestHost;
     }
 
-    /** @return ordered L7 egress rules, or {@code null} */
+    /** @return CubeSandbox 规范的有序 L7 出站规则不可变列表，未配置时返回 {@code null} */
     public List<EgressRule> getRules() {
         return rules == null ? null : Collections.unmodifiableList(rules);
     }
 
-    /** @return E2B-compatible host-keyed transform rules, or {@code null} */
+    /** @return E2B 兼容的按 Host 分组的请求头改写规则不可变映射，未配置时返回 {@code null} */
     public Map<String, List<NetworkHostRule>> getHostRules() {
         return hostRules == null ? null : Collections.unmodifiableMap(hostRules);
     }
@@ -112,7 +112,7 @@ public class SandboxNetworkConfig {
                 '}';
     }
 
-    /** Builder for {@link SandboxNetworkConfig}. */
+    /** {@link SandboxNetworkConfig} 的建造器。 */
     public static final class Builder {
         private List<String> allowOut;
         private Boolean allowPublicTraffic;
@@ -124,43 +124,61 @@ public class SandboxNetworkConfig {
         private Builder() {
         }
 
-        /** @param allowOut allowed outbound CIDRs @return this builder */
+        /**
+         * @param allowOut 允许出站 CIDR/域名列表
+         * @return 当前建造器
+         */
         public Builder allowOut(List<String> allowOut) {
             this.allowOut = allowOut;
             return this;
         }
 
-        /** @param allowPublicTraffic public inbound traffic flag @return this builder */
+        /**
+         * @param allowPublicTraffic 是否允许公网入站流量
+         * @return 当前建造器
+         */
         public Builder allowPublicTraffic(Boolean allowPublicTraffic) {
             this.allowPublicTraffic = allowPublicTraffic;
             return this;
         }
 
-        /** @param denyOut denied outbound CIDRs @return this builder */
+        /**
+         * @param denyOut 拒绝出站 CIDR/域名列表
+         * @return 当前建造器
+         */
         public Builder denyOut(List<String> denyOut) {
             this.denyOut = denyOut;
             return this;
         }
 
-        /** @param maskRequestHost masked request host header @return this builder */
+        /**
+         * @param maskRequestHost 伪装请求 Host 头
+         * @return 当前建造器
+         */
         public Builder maskRequestHost(String maskRequestHost) {
             this.maskRequestHost = maskRequestHost;
             return this;
         }
 
-        /** @param rules ordered L7 egress rules @return this builder */
+        /**
+         * @param rules 有序 L7 出站规则列表
+         * @return 当前建造器
+         */
         public Builder rules(List<EgressRule> rules) {
             this.rules = rules;
             return this;
         }
 
-        /** @param hostRules E2B host-keyed transform rules @return this builder */
+        /**
+         * @param hostRules E2B 按 Host 分组改写规则
+         * @return 当前建造器
+         */
         public Builder hostRules(Map<String, List<NetworkHostRule>> hostRules) {
             this.hostRules = hostRules;
             return this;
         }
 
-        /** @return a new {@link SandboxNetworkConfig} */
+        /** @return 新的 {@link SandboxNetworkConfig} 实例 */
         public SandboxNetworkConfig build() {
             return new SandboxNetworkConfig(this);
         }

@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Response returned by {@code GET /templates/aliases/{alias}}.
+ * {@code GET /templates/aliases/{alias}} 按别名查询模板的响应。
  */
 public class TemplateAliasLookupResponse {
     private String templateId;
     private Boolean isPublic;
 
     /**
-     * Creates an empty {@link TemplateAliasLookupResponse}.
+     * 创建空的 {@link TemplateAliasLookupResponse} 实例。
      */
     public TemplateAliasLookupResponse() {
     }
@@ -20,17 +20,17 @@ public class TemplateAliasLookupResponse {
         this.isPublic = builder.isPublic;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return resolved template identifier */
+    /** @return 解析出的模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return whether the template is public */
+    /** @return 该模板是否为公开模板 */
     public Boolean getPublic() {
         return isPublic;
     }
@@ -56,7 +56,7 @@ public class TemplateAliasLookupResponse {
         return "TemplateAliasLookupResponse{templateId='" + templateId + "', isPublic=" + isPublic + '}';
     }
 
-    /** Builder for {@link TemplateAliasLookupResponse}. */
+    /** {@link TemplateAliasLookupResponse} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private Boolean isPublic;
@@ -64,19 +64,25 @@ public class TemplateAliasLookupResponse {
         private Builder() {
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param isPublic public flag @return this builder */
+        /**
+         * @param isPublic 是否公开
+         * @return 当前建造器
+         */
         public Builder isPublic(Boolean isPublic) {
             this.isPublic = isPublic;
             return this;
         }
 
-        /** @return a new {@link TemplateAliasLookupResponse} */
+        /** @return 新的 {@link TemplateAliasLookupResponse} 实例 */
         public TemplateAliasLookupResponse build() {
             return new TemplateAliasLookupResponse(this);
         }

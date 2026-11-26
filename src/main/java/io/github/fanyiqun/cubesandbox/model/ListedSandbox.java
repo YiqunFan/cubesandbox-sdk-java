@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Sandbox summary item returned by {@code GET /sandboxes} and {@code GET /v2/sandboxes}.
+ * {@code GET /sandboxes} 与 {@code GET /v2/sandboxes} 返回的沙箱列表摘要条目。
  */
 public class ListedSandbox {
     private String templateId;
@@ -28,7 +28,7 @@ public class ListedSandbox {
     private List<SandboxVolumeMount> volumeMounts;
 
     /**
-     * Creates an empty {@link ListedSandbox}.
+     * 创建空的 {@link ListedSandbox} 实例。
      */
     public ListedSandbox() {
     }
@@ -51,82 +51,82 @@ public class ListedSandbox {
         this.volumeMounts = builder.volumeMounts != null ? List.copyOf(builder.volumeMounts) : null;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return template ID */
+    /** @return 所属模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return sandbox ID */
+    /** @return 沙箱 ID */
     public String getSandboxId() {
         return sandboxId;
     }
 
-    /** @return client ID */
+    /** @return 客户端/节点 ID */
     public String getClientId() {
         return clientId;
     }
 
-    /** @return template alias */
+    /** @return 模板别名 */
     public String getAlias() {
         return alias;
     }
 
-    /** @return sandbox start time */
+    /** @return 沙箱启动时间 */
     public OffsetDateTime getStartedAt() {
         return startedAt;
     }
 
-    /** @return projected next-timeout instant, or {@code null} */
+    /** @return 预计下次超时到期时间，未设置时返回 {@code null} */
     public OffsetDateTime getEndAt() {
         return endAt;
     }
 
-    /** @return CPU vCPU count */
+    /** @return 分配的 vCPU 核数 */
     public Integer getCpuCount() {
         return cpuCount;
     }
 
-    /** @return exact CPU allocation in millicores */
+    /** @return 精确 CPU 配额（单位：毫核 millicores） */
     public Integer getCpuMilli() {
         return cpuMilli;
     }
 
-    /** @return memory in MiB */
+    /** @return 分配的内存大小（单位：MiB） */
     public Integer getMemoryMb() {
         return memoryMb;
     }
 
-    /** @return disk size in MiB */
+    /** @return 分配的磁盘大小（单位：MiB） */
     public Integer getDiskSizeMb() {
         return diskSizeMb;
     }
 
-    /** @return current lifecycle state */
+    /** @return 当前生命周期状态 */
     public SandboxState getState() {
         return state;
     }
 
-    /** @return envd version */
+    /** @return 沙箱内 {@code envd} 版本 */
     public String getEnvdVersion() {
         return envdVersion;
     }
 
-    /** @return unmodifiable sandbox metadata map, or {@code null} */
+    /** @return 沙箱元数据不可变映射，未设置时返回 {@code null} */
     public Map<String, String> getMetadata() {
         return metadata == null ? null : Collections.unmodifiableMap(metadata);
     }
 
-    /** @return node-local restart status, or {@code null} */
+    /** @return 节点本地重启追踪状态，未设置时返回 {@code null} */
     public RestartStatus getRestartStatus() {
         return restartStatus;
     }
 
-    /** @return unmodifiable list of volume mounts, or {@code null} */
+    /** @return 已挂载的持久化卷不可变列表，未设置时返回 {@code null} */
     public List<SandboxVolumeMount> getVolumeMounts() {
         return volumeMounts == null ? null : Collections.unmodifiableList(volumeMounts);
     }
@@ -172,7 +172,7 @@ public class ListedSandbox {
                 '}';
     }
 
-    /** Builder for {@link ListedSandbox}. */
+    /** {@link ListedSandbox} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private String sandboxId;
@@ -193,97 +193,142 @@ public class ListedSandbox {
         private Builder() {
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param sandboxId sandbox ID @return this builder */
+        /**
+         * @param sandboxId 沙箱 ID
+         * @return 当前建造器
+         */
         public Builder sandboxId(String sandboxId) {
             this.sandboxId = sandboxId;
             return this;
         }
 
-        /** @param clientId client ID @return this builder */
+        /**
+         * @param clientId 客户端 ID
+         * @return 当前建造器
+         */
         public Builder clientId(String clientId) {
             this.clientId = clientId;
             return this;
         }
 
-        /** @param alias template alias @return this builder */
+        /**
+         * @param alias 模板别名
+         * @return 当前建造器
+         */
         public Builder alias(String alias) {
             this.alias = alias;
             return this;
         }
 
-        /** @param startedAt start time @return this builder */
+        /**
+         * @param startedAt 启动时间
+         * @return 当前建造器
+         */
         public Builder startedAt(OffsetDateTime startedAt) {
             this.startedAt = startedAt;
             return this;
         }
 
-        /** @param endAt projected end time @return this builder */
+        /**
+         * @param endAt 预计到期时间
+         * @return 当前建造器
+         */
         public Builder endAt(OffsetDateTime endAt) {
             this.endAt = endAt;
             return this;
         }
 
-        /** @param cpuCount CPU count @return this builder */
+        /**
+         * @param cpuCount vCPU 核数
+         * @return 当前建造器
+         */
         public Builder cpuCount(Integer cpuCount) {
             this.cpuCount = cpuCount;
             return this;
         }
 
-        /** @param cpuMilli CPU millicores @return this builder */
+        /**
+         * @param cpuMilli CPU 毫核数
+         * @return 当前建造器
+         */
         public Builder cpuMilli(Integer cpuMilli) {
             this.cpuMilli = cpuMilli;
             return this;
         }
 
-        /** @param memoryMb memory in MiB @return this builder */
+        /**
+         * @param memoryMb 内存大小（MiB）
+         * @return 当前建造器
+         */
         public Builder memoryMb(Integer memoryMb) {
             this.memoryMb = memoryMb;
             return this;
         }
 
-        /** @param diskSizeMb disk size in MiB @return this builder */
+        /**
+         * @param diskSizeMb 磁盘大小（MiB）
+         * @return 当前建造器
+         */
         public Builder diskSizeMb(Integer diskSizeMb) {
             this.diskSizeMb = diskSizeMb;
             return this;
         }
 
-        /** @param state lifecycle state @return this builder */
+        /**
+         * @param state 生命周期状态
+         * @return 当前建造器
+         */
         public Builder state(SandboxState state) {
             this.state = state;
             return this;
         }
 
-        /** @param envdVersion envd version @return this builder */
+        /**
+         * @param envdVersion envd 版本
+         * @return 当前建造器
+         */
         public Builder envdVersion(String envdVersion) {
             this.envdVersion = envdVersion;
             return this;
         }
 
-        /** @param metadata sandbox metadata @return this builder */
+        /**
+         * @param metadata 沙箱元数据
+         * @return 当前建造器
+         */
         public Builder metadata(Map<String, String> metadata) {
             this.metadata = metadata;
             return this;
         }
 
-        /** @param restartStatus restart status @return this builder */
+        /**
+         * @param restartStatus 重启状态
+         * @return 当前建造器
+         */
         public Builder restartStatus(RestartStatus restartStatus) {
             this.restartStatus = restartStatus;
             return this;
         }
 
-        /** @param volumeMounts volume mounts @return this builder */
+        /**
+         * @param volumeMounts 卷挂载列表
+         * @return 当前建造器
+         */
         public Builder volumeMounts(List<SandboxVolumeMount> volumeMounts) {
             this.volumeMounts = volumeMounts;
             return this;
         }
 
-        /** @return a new {@link ListedSandbox} */
+        /** @return 新的 {@link ListedSandbox} 实例 */
         public ListedSandbox build() {
             return new ListedSandbox(this);
         }

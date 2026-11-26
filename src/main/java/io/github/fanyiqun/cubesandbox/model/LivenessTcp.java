@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * TCP socket check configuration for a sandbox {@link LivenessProbe}.
+ * 沙箱存活探针 {@link LivenessProbe} 中的 TCP 端口连通性检查配置。
  */
 public class LivenessTcp {
     private Integer port;
 
     /**
-     * Creates an empty {@link LivenessTcp}.
+     * 创建空的 {@link LivenessTcp} 实例。
      */
     public LivenessTcp() {
     }
@@ -19,18 +19,18 @@ public class LivenessTcp {
     }
 
     /**
-     * Returns a new builder for {@link LivenessTcp}.
+     * 返回 {@link LivenessTcp} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the target TCP port.
+     * 返回要检查连通性的目标 TCP 端口号。
      *
-     * @return probe port
+     * @return 探测端口号
      */
     public Integer getPort() {
         return port;
@@ -60,7 +60,7 @@ public class LivenessTcp {
     }
 
     /**
-     * Builder for {@link LivenessTcp}.
+     * {@link LivenessTcp} 的建造器。
      */
     public static final class Builder {
         private Integer port;
@@ -69,10 +69,10 @@ public class LivenessTcp {
         }
 
         /**
-         * Sets the target TCP port.
+         * 设置目标 TCP 端口号。
          *
-         * @param port probe port
-         * @return this builder
+         * @param port 探测端口号
+         * @return 当前建造器
          */
         public Builder port(Integer port) {
             this.port = port;
@@ -80,9 +80,9 @@ public class LivenessTcp {
         }
 
         /**
-         * Builds the {@link LivenessTcp}.
+         * 构建 {@link LivenessTcp} 实例。
          *
-         * @return a new {@link LivenessTcp}
+         * @return 新的 {@link LivenessTcp} 实例
          */
         public LivenessTcp build() {
             return new LivenessTcp(this);

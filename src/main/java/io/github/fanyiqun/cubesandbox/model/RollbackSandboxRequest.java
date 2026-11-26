@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for rolling back a sandbox to a snapshot via {@code POST /sandboxes/{sandboxId}/rollback}.
+ * {@code POST /sandboxes/{sandboxId}/rollback} 将沙箱回滚至指定快照的请求体。
  */
 public class RollbackSandboxRequest {
     private String backend;
     private String snapshotId;
 
     /**
-     * Creates an empty {@link RollbackSandboxRequest}.
+     * 创建空的 {@link RollbackSandboxRequest} 实例。
      */
     public RollbackSandboxRequest() {
     }
@@ -20,17 +20,17 @@ public class RollbackSandboxRequest {
         this.snapshotId = builder.snapshotId;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return optional CoW backend override */
+    /** @return 可选 CoW 后端覆盖参数 */
     public String getBackend() {
         return backend;
     }
 
-    /** @return target snapshot identifier */
+    /** @return 目标回滚快照 ID（必填） */
     public String getSnapshotId() {
         return snapshotId;
     }
@@ -56,7 +56,7 @@ public class RollbackSandboxRequest {
         return "RollbackSandboxRequest{backend='" + backend + "', snapshotId='" + snapshotId + "'}";
     }
 
-    /** Builder for {@link RollbackSandboxRequest}. */
+    /** {@link RollbackSandboxRequest} 的建造器。 */
     public static final class Builder {
         private String backend;
         private String snapshotId;
@@ -64,19 +64,30 @@ public class RollbackSandboxRequest {
         private Builder() {
         }
 
-        /** @param backend CoW backend @return this builder */
+        /**
+         * @param backend CoW 后端
+         * @return 当前建造器
+         */
         public Builder backend(String backend) {
             this.backend = backend;
             return this;
         }
 
-        /** @param snapshotId target snapshot ID (required) @return this builder */
+        /**
+         * @param snapshotId 目标快照 ID（必填）
+         * @return 当前建造器
+         */
         public Builder snapshotId(String snapshotId) {
             this.snapshotId = snapshotId;
             return this;
         }
 
-        /** @return a new {@link RollbackSandboxRequest} */
+        /**
+         * 构建 {@link RollbackSandboxRequest} 实例。
+         *
+         * @return 新的 {@link RollbackSandboxRequest} 实例
+         * @throws IllegalArgumentException 当必填的 {@code snapshotId} 为 null 或空白时抛出
+         */
         public RollbackSandboxRequest build() {
             if (snapshotId == null || snapshotId.isBlank()) {
                 throw new IllegalArgumentException("snapshotId must not be null or blank");

@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Persistent volume descriptor with auth token returned on volume creation or lookup.
+ * 创建卷或查询单卷详情时返回的持久化卷描述符及其访问令牌。
  */
 public class VolumeAndToken {
     private String volumeId;
@@ -11,7 +11,7 @@ public class VolumeAndToken {
     private String token;
 
     /**
-     * Creates an empty {@link VolumeAndToken}.
+     * 创建空的 {@link VolumeAndToken} 实例。
      */
     public VolumeAndToken() {
     }
@@ -22,22 +22,22 @@ public class VolumeAndToken {
         this.token = builder.token;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return volume identifier */
+    /** @return 持久化卷 ID */
     public String getVolumeId() {
         return volumeId;
     }
 
-    /** @return volume name */
+    /** @return 持久化卷名称 */
     public String getName() {
         return name;
     }
 
-    /** @return auth token returned by the volume plugin */
+    /** @return 存储卷插件签发的访问令牌 */
     public String getToken() {
         return token;
     }
@@ -62,10 +62,11 @@ public class VolumeAndToken {
 
     @Override
     public String toString() {
+        // 脱敏输出访问令牌，防止凭据意外打印到日志
         return "VolumeAndToken{volumeId='" + volumeId + "', name='" + name + "', token='***'}";
     }
 
-    /** Builder for {@link VolumeAndToken}. */
+    /** {@link VolumeAndToken} 的建造器。 */
     public static final class Builder {
         private String volumeId;
         private String name;
@@ -74,25 +75,34 @@ public class VolumeAndToken {
         private Builder() {
         }
 
-        /** @param volumeId volume ID @return this builder */
+        /**
+         * @param volumeId 卷 ID
+         * @return 当前建造器
+         */
         public Builder volumeId(String volumeId) {
             this.volumeId = volumeId;
             return this;
         }
 
-        /** @param name volume name @return this builder */
+        /**
+         * @param name 卷名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @param token auth token @return this builder */
+        /**
+         * @param token 访问令牌
+         * @return 当前建造器
+         */
         public Builder token(String token) {
             this.token = token;
             return this;
         }
 
-        /** @return a new {@link VolumeAndToken} */
+        /** @return 新的 {@link VolumeAndToken} 实例 */
         public VolumeAndToken build() {
             return new VolumeAndToken(this);
         }

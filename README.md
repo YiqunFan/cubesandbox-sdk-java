@@ -88,6 +88,10 @@ cd cubesandbox-sdk-java
 mvn clean test
 ```
 
+## Documentation
+
+- [Project Structure & File Index](docs/PROJECT_STRUCTURE.md) — Directory layout, two-layer isolation architecture, full file catalog, and quick lookup guide.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE) for details.

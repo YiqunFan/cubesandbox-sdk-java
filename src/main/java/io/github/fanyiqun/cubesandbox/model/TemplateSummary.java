@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Template summary item returned by {@code GET /templates}.
+ * {@code GET /templates} 返回的模板列表摘要条目。
  */
 public class TemplateSummary {
     private String templateId;
@@ -20,7 +20,7 @@ public class TemplateSummary {
     private String version;
 
     /**
-     * Creates an empty {@link TemplateSummary}.
+     * 创建空的 {@link TemplateSummary} 实例。
      */
     public TemplateSummary() {
     }
@@ -38,57 +38,57 @@ public class TemplateSummary {
         this.version = builder.version;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return template identifier */
+    /** @return 模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return whether the template is public */
+    /** @return 是否为公开模板 */
     public Boolean getPublic() {
         return isPublic;
     }
 
-    /** @return template status */
+    /** @return 模板当前状态 */
     public String getStatus() {
         return status;
     }
 
-    /** @return unmodifiable list of aliases */
+    /** @return 模板别名不可变列表 */
     public List<String> getAliases() {
         return aliases == null ? Collections.emptyList() : Collections.unmodifiableList(aliases);
     }
 
-    /** @return creation timestamp string */
+    /** @return 创建时间字符串 */
     public String getCreatedAt() {
         return createdAt;
     }
 
-    /** @return image metadata string */
+    /** @return 镜像元信息字符串 */
     public String getImageInfo() {
         return imageInfo;
     }
 
-    /** @return instance type */
+    /** @return 所属实例规格类型 */
     public String getInstanceType() {
         return instanceType;
     }
 
-    /** @return latest create/rebuild job ID */
+    /** @return 最近一次创建或重建的任务 ID */
     public String getJobId() {
         return jobId;
     }
 
-    /** @return last build error message */
+    /** @return 最近一次构建失败时的错误信息 */
     public String getLastError() {
         return lastError;
     }
 
-    /** @return template version */
+    /** @return 模板版本号 */
     public String getVersion() {
         return version;
     }
@@ -128,7 +128,7 @@ public class TemplateSummary {
                 '}';
     }
 
-    /** Builder for {@link TemplateSummary}. */
+    /** {@link TemplateSummary} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private Boolean isPublic;
@@ -144,67 +144,97 @@ public class TemplateSummary {
         private Builder() {
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param isPublic public flag @return this builder */
+        /**
+         * @param isPublic 是否公开
+         * @return 当前建造器
+         */
         public Builder isPublic(Boolean isPublic) {
             this.isPublic = isPublic;
             return this;
         }
 
-        /** @param status template status @return this builder */
+        /**
+         * @param status 模板状态
+         * @return 当前建造器
+         */
         public Builder status(String status) {
             this.status = status;
             return this;
         }
 
-        /** @param aliases template aliases @return this builder */
+        /**
+         * @param aliases 别名列表
+         * @return 当前建造器
+         */
         public Builder aliases(List<String> aliases) {
             this.aliases = aliases;
             return this;
         }
 
-        /** @param createdAt creation timestamp string @return this builder */
+        /**
+         * @param createdAt 创建时间字符串
+         * @return 当前建造器
+         */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
             return this;
         }
 
-        /** @param imageInfo image info @return this builder */
+        /**
+         * @param imageInfo 镜像信息
+         * @return 当前建造器
+         */
         public Builder imageInfo(String imageInfo) {
             this.imageInfo = imageInfo;
             return this;
         }
 
-        /** @param instanceType instance type @return this builder */
+        /**
+         * @param instanceType 实例类型
+         * @return 当前建造器
+         */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
             return this;
         }
 
-        /** @param jobId job ID @return this builder */
+        /**
+         * @param jobId 构建任务 ID
+         * @return 当前建造器
+         */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
             return this;
         }
 
-        /** @param lastError last error @return this builder */
+        /**
+         * @param lastError 最近错误信息
+         * @return 当前建造器
+         */
         public Builder lastError(String lastError) {
             this.lastError = lastError;
             return this;
         }
 
-        /** @param version template version @return this builder */
+        /**
+         * @param version 模板版本号
+         * @return 当前建造器
+         */
         public Builder version(String version) {
             this.version = version;
             return this;
         }
 
-        /** @return a new {@link TemplateSummary} */
+        /** @return 新的 {@link TemplateSummary} 实例 */
         public TemplateSummary build() {
             return new TemplateSummary(this);
         }

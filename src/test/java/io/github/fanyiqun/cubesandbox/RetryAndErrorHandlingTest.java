@@ -31,17 +31,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests verifying {@code ApiError} exception mapping and {@code 503 + Retry-After} automatic retries.
+ * 客户端参数校验、{@code ApiError} 异常转换及 {@code 503 + Retry-After} 自动重试专项单元测试。
  */
 class RetryAndErrorHandlingTest {
 
     private WireMockServer wireMock;
     private CubeSandboxClient client;
 
+    /** 启动本地 WireMock 服务并初始化最大重试次数为 2 的测试客户端。 */
     @BeforeEach
     void setUp() {
         wireMock = new WireMockServer(WireMockConfiguration.options().dynamicPort());
         wireMock.start();
+        // 配置 maxRetries=2（即最多执行 1 次初始请求 + 2 次重试）
         client = CubeSandboxClient.builder()
                 .baseUrl("http://localhost:" + wireMock.port() + "/cubeapi/v1")
                 .apiKey("secret-key")
@@ -50,6 +52,7 @@ class RetryAndErrorHandlingTest {
                 .build();
     }
 
+    /** 关闭本地 WireMock 服务释放端口资源。 */
     @AfterEach
     void tearDown() {
         if (wireMock != null) {
@@ -57,6 +60,9 @@ class RetryAndErrorHandlingTest {
         }
     }
 
+    /**
+     * 验证 {@link CubeSandboxClient.Builder} 对缺失/非法 baseUrl、负数重试次数及零超时等参数的快速失败校验。
+     */
     @Test
     void builderValidationRejectsInvalidInputs() {
         assertThrows(IllegalArgumentException.class, () -> CubeSandboxClient.builder().build());
@@ -66,6 +72,9 @@ class RetryAndErrorHandlingTest {
         assertThrows(IllegalArgumentException.class, () -> CubeSandboxClient.builder().timeout(Duration.ZERO));
     }
 
+    /**
+     * 验证 400/404/409/500 的标准 {@code ApiError}（含未知字段容错）以及无响应体的 408 状态码均可正确转换为 {@link CubeSandboxException}。
+     */
     @Test
     void translates400404409500ApiErrorsAnd408EmptyBody() {
         stubApiError("GET", "/cubeapi/v1/sandboxes/bad", 400, 4001, "invalid metadata filter");
@@ -96,6 +105,7 @@ class RetryAndErrorHandlingTest {
         assertEquals(5000, ex500.getErrorCode());
         assertEquals("internal backend failure", ex500.getMessage());
 
+        // 验证服务端返回空 body 的非 JSON 异常场景也能兜底生成错误消息
         wireMock.stubFor(delete(urlEqualTo("/cubeapi/v1/sandboxes/timeout-sbx"))
                 .willReturn(aResponse().withStatus(408)));
         CubeSandboxException ex408 = assertThrows(CubeSandboxException.class,
@@ -105,6 +115,9 @@ class RetryAndErrorHandlingTest {
         assertNotNull(ex408.getMessage());
     }
 
+    /**
+     * 验证 {@code kill} 操作连续两次遇到 {@code 503 + Retry-After} 后在第 3 次请求成功，且总请求次数为 3。
+     */
     @Test
     void retriesKillOn503WithRetryAfterAndSucceeds() {
         wireMock.stubFor(delete(urlEqualTo("/cubeapi/v1/sandboxes/sbx-retry"))
@@ -136,6 +149,10 @@ class RetryAndErrorHandlingTest {
         wireMock.verify(3, deleteRequestedFor(urlEqualTo("/cubeapi/v1/sandboxes/sbx-retry")));
     }
 
+    /**
+     * 验证 {@code connect}、{@code connectV2}、{@code resume} 及走原始 GET 的 {@code getBuildLogs}
+     * 在遇到 {@code 503 + Retry-After} 时均能正确自动重试并成功返回。
+     */
     @Test
     @SuppressWarnings("deprecation")
     void retriesConnectConnectV2ResumeAndBuildLogsOn503WithRetryAfter() {
@@ -202,6 +219,7 @@ class RetryAndErrorHandlingTest {
                 ResumeSandboxRequest.builder().autoPause(true).timeout(120).build()).getSandboxId());
         wireMock.verify(2, postRequestedFor(urlEqualTo("/cubeapi/v1/sandboxes/sbx-res/resume")));
 
+        // 验证走 ApiExecutor.executeRawGet 的模板构建日志接口同样具备 503 重试能力
         wireMock.stubFor(get(urlEqualTo("/cubeapi/v1/templates/tpl-1/builds/bld-1/logs"))
                 .inScenario("logs-retry")
                 .whenScenarioStateIs(STARTED)
@@ -224,6 +242,9 @@ class RetryAndErrorHandlingTest {
         wireMock.verify(2, getRequestedFor(urlEqualTo("/cubeapi/v1/templates/tpl-1/builds/bld-1/logs")));
     }
 
+    /**
+     * 验证达到最大重试次数仍返回 {@code 503 + Retry-After} 时，抛出携带完整错误码与 {@code retryAfterSeconds} 的异常。
+     */
     @Test
     void throwsCubeSandboxExceptionWhen503RetriesExhausted() {
         wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/sandboxes/sbx-exhaust/connect"))
@@ -240,10 +261,13 @@ class RetryAndErrorHandlingTest {
         assertEquals(5030, ex.getErrorCode());
         assertEquals("sandbox busy", ex.getMessage());
         assertEquals(0L, ex.getRetryAfterSeconds());
-        // 1 initial attempt + 2 retries = 3 calls
+        // 1 次初始调用 + 2 次自动重试 = 共 3 次 HTTP 请求
         wireMock.verify(3, postRequestedFor(urlEqualTo("/cubeapi/v1/sandboxes/sbx-exhaust/connect")));
     }
 
+    /**
+     * 验证未携带 {@code Retry-After} 响应头的 {@code 503}（如不支持的模式错误）不会触发盲目重试，仅请求 1 次即抛出异常。
+     */
     @Test
     void doesNotRetry503WithoutRetryAfterHeader() {
         wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/sandboxes/sbx-snap/snapshots"))

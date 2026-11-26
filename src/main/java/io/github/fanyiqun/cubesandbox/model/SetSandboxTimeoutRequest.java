@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for updating a sandbox idle timeout via {@code POST /sandboxes/{sandboxId}/timeout}.
+ * {@code POST /sandboxes/{sandboxId}/timeout} 更新沙箱空闲超时请求体。
  */
 public class SetSandboxTimeoutRequest {
     private Integer timeout;
 
     /**
-     * Creates an empty {@link SetSandboxTimeoutRequest}.
+     * 创建空的 {@link SetSandboxTimeoutRequest} 实例。
      */
     public SetSandboxTimeoutRequest() {
     }
@@ -18,12 +18,12 @@ public class SetSandboxTimeoutRequest {
         this.timeout = builder.timeout;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return timeout in seconds */
+    /** @return 新的空闲超时时长（单位：秒） */
     public Integer getTimeout() {
         return timeout;
     }
@@ -49,20 +49,28 @@ public class SetSandboxTimeoutRequest {
         return "SetSandboxTimeoutRequest{timeout=" + timeout + '}';
     }
 
-    /** Builder for {@link SetSandboxTimeoutRequest}. */
+    /** {@link SetSandboxTimeoutRequest} 的建造器。 */
     public static final class Builder {
         private Integer timeout;
 
         private Builder() {
         }
 
-        /** @param timeout timeout in seconds (required) @return this builder */
+        /**
+         * @param timeout 空闲超时秒数（必填）
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @return a new {@link SetSandboxTimeoutRequest} */
+        /**
+         * 构建 {@link SetSandboxTimeoutRequest} 实例。
+         *
+         * @return 新的 {@link SetSandboxTimeoutRequest} 实例
+         * @throws IllegalArgumentException 当 {@code timeout} 为 {@code null} 时抛出
+         */
         public SetSandboxTimeoutRequest build() {
             if (timeout == null) {
                 throw new IllegalArgumentException("timeout must not be null");

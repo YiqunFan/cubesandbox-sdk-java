@@ -84,18 +84,20 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Fine-grained WireMock tests covering all 5 sub-clients, DTO roundtrips, pagination headers,
- * and tolerance for unknown extra JSON properties.
+ * 基于 WireMock 的细粒度契约集成测试，按 5 个业务域 {@link Nested} 分组覆盖全部子客户端、
+ * 门面 DTO 往返序列化、分页响应头（{@code x-next-token}）提取及未知 JSON 字段容错。
  */
 class CubeSandboxClientMockTest {
 
     private WireMockServer wireMock;
     private CubeSandboxClient client;
 
+    /** 启动本地 WireMock 服务并初始化带鉴权头与尾部斜杠的测试客户端。 */
     @BeforeEach
     void setUp() {
         wireMock = new WireMockServer(WireMockConfiguration.options().dynamicPort());
         wireMock.start();
+        // 刻意在 baseUrl 末尾保留 "/" 以验证 CubeSandboxClient 的规范化裁剪逻辑
         client = CubeSandboxClient.builder()
                 .baseUrl("http://localhost:" + wireMock.port() + "/cubeapi/v1/")
                 .apiKey("my-api-key")
@@ -105,6 +107,7 @@ class CubeSandboxClientMockTest {
                 .build();
     }
 
+    /** 关闭本地 WireMock 服务释放动态端口。 */
     @AfterEach
     void tearDown() {
         if (wireMock != null) {
@@ -112,8 +115,10 @@ class CubeSandboxClientMockTest {
         }
     }
 
+    /** 健康检查与基础请求头/BaseURL 规范化测试组。 */
     @Nested
     class HealthTests {
+        /** 验证 {@code GET /health} 鉴权头注入、未知字段忽略及 {@code baseUrl} 末尾斜杠裁剪。 */
         @Test
         void healthCheckAndAuthHeaders() {
             wireMock.stubFor(get(urlEqualTo("/cubeapi/v1/health"))
@@ -130,8 +135,10 @@ class CubeSandboxClientMockTest {
         }
     }
 
+    /** 沙箱创建、V1/V2 查询、分叉、日志与生命周期/网络变更测试组。 */
     @Nested
     class SandboxesTests {
+        /** 验证全量创建选项（含 {@code SandboxAutoResume} 对象形式、L7 网络规则、探针、卷挂载）与未知字段忽略。 */
         @Test
         void createSandboxWithFullOptionsAndIgnoreUnknownFields() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/sandboxes"))
@@ -200,6 +207,7 @@ class CubeSandboxClientMockTest {
             assertEquals("sbx-123.example.com", created.getDomain());
         }
 
+        /** 验证 V2 创建沙箱接口及其独有参数 {@code autoPauseMemory}。 */
         @Test
         void createSandboxV2() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/v2/sandboxes"))
@@ -214,6 +222,7 @@ class CubeSandboxClientMockTest {
             assertEquals("sbx-v2", createdV2.getSandboxId());
         }
 
+        /** 验证沙箱详情查询、V1 列表查询与 V2 分页查询（含 {@code x-next-token} 响应头提取）。 */
         @Test
         void getAndListSandboxesV1AndV2Pagination() {
             wireMock.stubFor(get(urlEqualTo("/cubeapi/v1/sandboxes/sbx-123"))
@@ -266,6 +275,7 @@ class CubeSandboxClientMockTest {
             assertEquals("cursor-abc", page.getNextToken());
         }
 
+        /** 验证沙箱批量分叉部分成功、部分失败时的结果解析。 */
         @Test
         void forkSandboxMixedSuccessAndError() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/sandboxes/sbx-123/fork"))
@@ -286,6 +296,7 @@ class CubeSandboxClientMockTest {
             assertEquals(5001, forks.get(1).getError().getCode());
         }
 
+        /** 验证 V1 与 V2 沙箱日志接口及 {@link LogLevel} 枚举反序列化。 */
         @Test
         void getSandboxLogsV1AndV2() {
             wireMock.stubFor(get(urlPathEqualTo("/cubeapi/v1/sandboxes/sbx-123/logs"))
@@ -312,6 +323,7 @@ class CubeSandboxClientMockTest {
             assertEquals(LogLevel.WARN, logsV2.getLogs().get(0).getLevel());
         }
 
+        /** 验证 E2B {@code hostRules} 网络策略更新、暂停、续期、超时修改与销毁。 */
         @Test
         void updateNetworkPauseRefreshTimeoutAndKill() {
             wireMock.stubFor(put(urlEqualTo("/cubeapi/v1/sandboxes/sbx-123/network"))
@@ -339,8 +351,10 @@ class CubeSandboxClientMockTest {
         }
     }
 
+    /** 快照创建、分页查询与回滚测试组。 */
     @Nested
     class SnapshotsTests {
+        /** 验证快照创建、分页列表（含 {@code x-next-token} 提取与 {@link SnapshotMode}）及沙箱回滚接口。 */
         @Test
         void createListAndRollbackSnapshots() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/sandboxes/sbx-1/snapshots"))
@@ -376,8 +390,10 @@ class CubeSandboxClientMockTest {
         }
     }
 
+    /** 模板 CRUD、别名管理、构建任务、日志拉取与兼容性矩阵测试组。 */
     @Nested
     class TemplatesTests {
+        /** 验证模板创建、列表、详情、别名查找/清空、重建、更新及按 {@code snapshotOnly} 删除。 */
         @Test
         void templateCrudAliasAndRebuild() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/templates"))
@@ -438,6 +454,7 @@ class CubeSandboxClientMockTest {
             client.templates().delete("snap-1", DeleteTemplateRequest.builder().snapshotOnly(true).sync(true).build());
         }
 
+        /** 验证模板启动构建、构建状态查询、原始构建日志获取与节点兼容性矩阵接口。 */
         @Test
         void templateBuildsLogsAndCompatMatrix() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/templates/tpl-1/builds/bld-1"))
@@ -485,8 +502,10 @@ class CubeSandboxClientMockTest {
         }
     }
 
+    /** 持久化卷创建（V1/V2）、列举、查询与删除测试组。 */
     @Nested
     class VolumesTests {
+        /** 验证持久化卷 V1/V2 创建（含 {@code private_data} 映射）、列举、单卷查询与删除。 */
         @Test
         void volumeCreateV1V2ListGetAndDelete() {
             wireMock.stubFor(post(urlEqualTo("/cubeapi/v1/volumes"))

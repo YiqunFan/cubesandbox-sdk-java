@@ -22,12 +22,22 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Converts between public template DTOs and generated OpenAPI models.
+ * 模板领域模型适配器，负责模板构建、别名、详情及兼容性矩阵在门面层与生成层之间的双向转换。
  */
 public final class TemplateAdapter {
     private TemplateAdapter() {
     }
 
+    /**
+     * 将门面层创建模板请求转换为生成层 {@link CreateTemplateRequest}。
+     *
+     * <p>可选字段仅在非 {@code null} 时写入，以维持生成层 {@code JsonNullable.undefined()} 状态，
+     * 防止未配置字段被误序列化为 {@code null}。</p>
+     *
+     * @param src 门面层创建模板请求（不可为 {@code null}）
+     * @return 生成层创建模板请求
+     * @throws IllegalArgumentException 当 {@code src} 为 {@code null} 时抛出
+     */
     public static CreateTemplateRequest toGenerated(io.github.fanyiqun.cubesandbox.model.CreateTemplateRequest src) {
         if (src == null) {
             throw new IllegalArgumentException("CreateTemplateRequest must not be null");
@@ -112,6 +122,16 @@ public final class TemplateAdapter {
         return target;
     }
 
+    /**
+     * 将门面层设置别名请求转换为生成层 {@link SetTemplateAliasRequest}。
+     *
+     * <p>此处刻意无条件调用 {@code target.setAlias(...)}（即便值为 {@code null}），
+     * 使其在生成层被包装为 {@code JsonNullable.of(null)} 并序列化为 {@code {"alias": null}}，
+     * 从而触发服务端清空当前别名的语义。</p>
+     *
+     * @param src 门面层别名设置请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static SetTemplateAliasRequest toGenerated(io.github.fanyiqun.cubesandbox.model.SetTemplateAliasRequest src) {
         SetTemplateAliasRequest target = new SetTemplateAliasRequest();
         if (src != null) {
@@ -122,6 +142,12 @@ public final class TemplateAdapter {
         return target;
     }
 
+    /**
+     * 将生成层 {@link TemplateSummary} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.TemplateSummary}。
+     *
+     * @param src 生成层模板摘要（可为 {@code null}）
+     * @return 门面层模板摘要；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.TemplateSummary fromGenerated(TemplateSummary src) {
         if (src == null) {
             return null;
@@ -140,6 +166,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 批量将生成层模板摘要列表转换为门面层列表。
+     *
+     * @param src 生成层模板摘要列表（为 {@code null} 时返回空不可变列表）
+     * @return 门面层模板摘要列表
+     */
     public static List<io.github.fanyiqun.cubesandbox.model.TemplateSummary> fromGeneratedList(List<TemplateSummary> src) {
         if (src == null) {
             return Collections.emptyList();
@@ -147,6 +179,12 @@ public final class TemplateAdapter {
         return src.stream().map(TemplateAdapter::fromGenerated).toList();
     }
 
+    /**
+     * 将生成层 {@link TemplateDetail} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.TemplateDetail}。
+     *
+     * @param src 生成层模板详情（可为 {@code null}）
+     * @return 门面层模板详情；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.TemplateDetail fromGenerated(TemplateDetail src) {
         if (src == null) {
             return null;
@@ -168,6 +206,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link TemplateBuildJob} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.TemplateBuildJob}。
+     *
+     * @param src 生成层构建任务信封（可为 {@code null}）
+     * @return 门面层构建任务信封；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.TemplateBuildJob fromGenerated(TemplateBuildJob src) {
         if (src == null) {
             return null;
@@ -182,6 +226,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link TemplateBuildStatus} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.TemplateBuildStatus}。
+     *
+     * @param src 生成层构建状态（可为 {@code null}）
+     * @return 门面层构建状态；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.TemplateBuildStatus fromGenerated(TemplateBuildStatus src) {
         if (src == null) {
             return null;
@@ -195,6 +245,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link TemplateAliasLookupResponse} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.TemplateAliasLookupResponse}。
+     *
+     * @param src 生成层别名查询响应（可为 {@code null}）
+     * @return 门面层别名查询响应；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.TemplateAliasLookupResponse fromGenerated(TemplateAliasLookupResponse src) {
         if (src == null) {
             return null;
@@ -205,6 +261,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link TemplateCompatMatrixView} 转换为门面层 {@link TemplateCompatMatrix}。
+     *
+     * @param src 生成层兼容性矩阵视图（可为 {@code null}）
+     * @return 门面层兼容性矩阵；输入为 {@code null} 时返回 {@code null}
+     */
     public static TemplateCompatMatrix fromGenerated(TemplateCompatMatrixView src) {
         if (src == null) {
             return null;
@@ -218,6 +280,12 @@ public final class TemplateAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link TemplateCompatAdoptResponseView} 转换为门面层 {@link TemplateCompatAdoptResponse}。
+     *
+     * @param src 生成层采纳基线响应视图（可为 {@code null}）
+     * @return 门面层采纳基线响应；输入为 {@code null} 时返回 {@code null}
+     */
     public static TemplateCompatAdoptResponse fromGenerated(TemplateCompatAdoptResponseView src) {
         if (src == null) {
             return null;

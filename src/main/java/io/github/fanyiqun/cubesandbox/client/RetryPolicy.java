@@ -4,16 +4,19 @@ import java.time.Duration;
 import java.util.Objects;
 
 /**
- * Retry configuration for transient {@code 503 Service Unavailable} responses carrying a {@code Retry-After} header.
+ * 瞬态 {@code 503 Service Unavailable} 且携带 {@code Retry-After} 响应头时的自动重试策略配置。
+ *
+ * <p>实例不可变且线程安全。默认配置为最多重试 {@link #DEFAULT_MAX_RETRIES} 次（3 次），
+ * 单次重试等待上限为 {@link #DEFAULT_MAX_RETRY_DELAY}（60 秒）。</p>
  */
 public final class RetryPolicy {
     /**
-     * Default maximum number of retry attempts.
+     * 默认最大重试次数（不含首次请求）：{@value} 次。
      */
     public static final int DEFAULT_MAX_RETRIES = 3;
 
     /**
-     * Default cap on the per-attempt sleep duration derived from {@code Retry-After}.
+     * 默认单次重试等待时间上限：60 秒，防止服务端返回过大的 {@code Retry-After} 导致线程长时间阻塞。
      */
     public static final Duration DEFAULT_MAX_RETRY_DELAY = Duration.ofSeconds(60);
 
@@ -21,7 +24,7 @@ public final class RetryPolicy {
     private final Duration maxRetryDelay;
 
     /**
-     * Creates a {@link RetryPolicy} with default settings ({@code maxRetries=3}, {@code maxRetryDelay=60s}).
+     * 使用默认参数创建 {@link RetryPolicy}（{@code maxRetries = 3}，{@code maxRetryDelay = 60s}）。
      */
     public RetryPolicy() {
         this.maxRetries = DEFAULT_MAX_RETRIES;
@@ -34,45 +37,45 @@ public final class RetryPolicy {
     }
 
     /**
-     * Returns the default retry policy.
+     * 返回默认重试策略实例。
      *
-     * @return default {@link RetryPolicy}
+     * @return 默认 {@link RetryPolicy}
      */
     public static RetryPolicy defaultPolicy() {
         return new RetryPolicy();
     }
 
     /**
-     * Returns a retry policy with retries disabled ({@code maxRetries = 0}).
+     * 返回禁用自动重试的策略实例（{@code maxRetries = 0}）。
      *
-     * @return no-retry {@link RetryPolicy}
+     * @return 不重试的 {@link RetryPolicy}
      */
     public static RetryPolicy noRetries() {
         return builder().maxRetries(0).build();
     }
 
     /**
-     * Returns a new builder for {@link RetryPolicy}.
+     * 返回用于构建 {@link RetryPolicy} 的流式建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the maximum number of retry attempts after the initial request fails with {@code 503 + Retry-After}.
+     * 返回首次请求失败（{@code 503 + Retry-After}）后的最大重试次数。
      *
-     * @return maximum retry attempts ({@code >= 0})
+     * @return 最大重试次数（{@code >= 0}）
      */
     public int getMaxRetries() {
         return maxRetries;
     }
 
     /**
-     * Returns the maximum delay allowed for a single retry wait.
+     * 返回单次重试等待时间的上限；当 {@code Retry-After} 超过该值时会被截断到此上限。
      *
-     * @return maximum per-attempt delay, or {@code null} if uncapped
+     * @return 单次等待上限，若为 {@code null} 则表示不设上限
      */
     public Duration getMaxRetryDelay() {
         return maxRetryDelay;
@@ -103,7 +106,7 @@ public final class RetryPolicy {
     }
 
     /**
-     * Builder for {@link RetryPolicy}.
+     * {@link RetryPolicy} 的建造器。
      */
     public static final class Builder {
         private int maxRetries = DEFAULT_MAX_RETRIES;
@@ -113,12 +116,14 @@ public final class RetryPolicy {
         }
 
         /**
-         * Sets the maximum number of retry attempts.
+         * 设置最大重试次数（不含首次调用）。
          *
-         * @param maxRetries non-negative retry count
-         * @return this builder
+         * @param maxRetries 非负整数重试次数
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当 {@code maxRetries < 0} 时抛出
          */
         public Builder maxRetries(int maxRetries) {
+            // 负值无意义，提前在构建阶段快速失败
             if (maxRetries < 0) {
                 throw new IllegalArgumentException("maxRetries must be >= 0");
             }
@@ -127,10 +132,11 @@ public final class RetryPolicy {
         }
 
         /**
-         * Sets the upper bound on how long a single retry will wait.
+         * 设置单次重试的最大等待时长上限。
          *
-         * @param maxRetryDelay non-negative maximum retry delay, or {@code null} for uncapped
-         * @return this builder
+         * @param maxRetryDelay 非负最大等待时长；传入 {@code null} 表示不限制单次等待时长
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当 {@code maxRetryDelay} 为负数时抛出
          */
         public Builder maxRetryDelay(Duration maxRetryDelay) {
             if (maxRetryDelay != null && maxRetryDelay.isNegative()) {
@@ -141,9 +147,9 @@ public final class RetryPolicy {
         }
 
         /**
-         * Builds the {@link RetryPolicy}.
+         * 构建不可变的 {@link RetryPolicy} 实例。
          *
-         * @return a new {@link RetryPolicy}
+         * @return 新的 {@link RetryPolicy} 实例
          */
         public RetryPolicy build() {
             return new RetryPolicy(this);

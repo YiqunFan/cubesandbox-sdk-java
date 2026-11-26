@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * E2B-compatible per-host network rule entry.
+ * E2B 兼容格式的单 Host 网络规则条目。
  */
 public class NetworkHostRule {
     private NetworkTransform transform;
 
     /**
-     * Creates an empty {@link NetworkHostRule}.
+     * 创建空的 {@link NetworkHostRule} 实例。
      */
     public NetworkHostRule() {
     }
@@ -18,12 +18,12 @@ public class NetworkHostRule {
         this.transform = builder.transform;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return header rewrite transform */
+    /** @return 请求头改写变换配置 */
     public NetworkTransform getTransform() {
         return transform;
     }
@@ -49,20 +49,23 @@ public class NetworkHostRule {
         return "NetworkHostRule{transform=" + transform + '}';
     }
 
-    /** Builder for {@link NetworkHostRule}. */
+    /** {@link NetworkHostRule} 的建造器。 */
     public static final class Builder {
         private NetworkTransform transform;
 
         private Builder() {
         }
 
-        /** @param transform header transform @return this builder */
+        /**
+         * @param transform 请求头改写配置
+         * @return 当前建造器
+         */
         public Builder transform(NetworkTransform transform) {
             this.transform = transform;
             return this;
         }
 
-        /** @return a new {@link NetworkHostRule} */
+        /** @return 新的 {@link NetworkHostRule} 实例 */
         public NetworkHostRule build() {
             return new NetworkHostRule(this);
         }

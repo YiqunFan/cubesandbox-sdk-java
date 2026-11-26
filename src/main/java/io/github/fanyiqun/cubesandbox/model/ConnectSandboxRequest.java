@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for connecting to a sandbox via {@code POST /sandboxes/{sandboxId}/connect}.
+ * {@code POST /sandboxes/{sandboxId}/connect} 连接（或唤醒）沙箱请求体。
  */
 public class ConnectSandboxRequest {
     private Integer timeout;
 
     /**
-     * Creates an empty {@link ConnectSandboxRequest}.
+     * 创建空的 {@link ConnectSandboxRequest} 实例。
      */
     public ConnectSandboxRequest() {
     }
@@ -18,12 +18,12 @@ public class ConnectSandboxRequest {
         this.timeout = builder.timeout;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return idle timeout in seconds ({@code -1} for no expiry, positive for minimum remaining lifetime) */
+    /** @return 空闲超时时间（单位：秒；{@code -1} 表示永不过期，正数表示保证最小剩余存活秒数） */
     public Integer getTimeout() {
         return timeout;
     }
@@ -49,20 +49,23 @@ public class ConnectSandboxRequest {
         return "ConnectSandboxRequest{timeout=" + timeout + '}';
     }
 
-    /** Builder for {@link ConnectSandboxRequest}. */
+    /** {@link ConnectSandboxRequest} 的建造器。 */
     public static final class Builder {
         private Integer timeout;
 
         private Builder() {
         }
 
-        /** @param timeout idle timeout in seconds @return this builder */
+        /**
+         * @param timeout 空闲超时秒数
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @return a new {@link ConnectSandboxRequest} */
+        /** @return 新的 {@link ConnectSandboxRequest} 实例 */
         public ConnectSandboxRequest build() {
             return new ConnectSandboxRequest(this);
         }

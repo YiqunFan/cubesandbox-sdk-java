@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Health check response returned by {@code GET /health}.
+ * {@code GET /health} 健康检查接口响应。
  */
 public class HealthResponse {
     private String status;
 
     /**
-     * Creates an empty {@link HealthResponse}.
+     * 创建空的 {@link HealthResponse} 实例。
      */
     public HealthResponse() {
     }
@@ -18,12 +18,12 @@ public class HealthResponse {
         this.status = builder.status;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return service health status string */
+    /** @return 服务端健康状态字符串（如 {@code "ok"}） */
     public String getStatus() {
         return status;
     }
@@ -49,20 +49,23 @@ public class HealthResponse {
         return "HealthResponse{status='" + status + '\'' + '}';
     }
 
-    /** Builder for {@link HealthResponse}. */
+    /** {@link HealthResponse} 的建造器。 */
     public static final class Builder {
         private String status;
 
         private Builder() {
         }
 
-        /** @param status health status @return this builder */
+        /**
+         * @param status 健康状态字符串
+         * @return 当前建造器
+         */
         public Builder status(String status) {
             this.status = status;
             return this;
         }
 
-        /** @return a new {@link HealthResponse} */
+        /** @return 新的 {@link HealthResponse} 实例 */
         public HealthResponse build() {
             return new HealthResponse(this);
         }

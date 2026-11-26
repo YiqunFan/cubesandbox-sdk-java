@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for creating a snapshot from a running or paused sandbox via {@code POST /sandboxes/{sandboxId}/snapshots}.
+ * {@code POST /sandboxes/{sandboxId}/snapshots} 为运行中或已暂停沙箱创建快照的请求体。
  */
 public class CreateSnapshotRequest {
     private String backend;
@@ -13,7 +13,7 @@ public class CreateSnapshotRequest {
     private String name;
 
     /**
-     * Creates an empty {@link CreateSnapshotRequest}.
+     * 创建空的 {@link CreateSnapshotRequest} 实例。
      */
     public CreateSnapshotRequest() {
     }
@@ -26,32 +26,32 @@ public class CreateSnapshotRequest {
         this.name = builder.name;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return CoW backend ({@code "xfs"} or {@code "s3"}) */
+    /** @return CoW 存储后端（{@code "xfs"} 或 {@code "s3"}） */
     public String getBackend() {
         return backend;
     }
 
-    /** @return deprecated E2B compatibility alias for memory retention */
+    /** @return 已弃用的 E2B 兼容内存保留标志（建议使用 {@link #getMode()}） */
     public Boolean getKeepMemory() {
         return keepMemory;
     }
 
-    /** @return E2B compatibility alias ({@code false} means fs-only) */
+    /** @return E2B 兼容内存标志（{@code false} 等价于 {@code fs-only}） */
     public Boolean getMemory() {
         return memory;
     }
 
-    /** @return snapshot artifact mode ({@code "full"}, {@code "fs-only"}, or {@code "filesystem"}) */
+    /** @return 快照制品模式（{@code "full"}、{@code "fs-only"} 或 {@code "filesystem"}） */
     public String getMode() {
         return mode;
     }
 
-    /** @return optional snapshot name */
+    /** @return 可选快照名称 */
     public String getName() {
         return name;
     }
@@ -87,7 +87,7 @@ public class CreateSnapshotRequest {
                 '}';
     }
 
-    /** Builder for {@link CreateSnapshotRequest}. */
+    /** {@link CreateSnapshotRequest} 的建造器。 */
     public static final class Builder {
         private String backend;
         private Boolean keepMemory;
@@ -98,43 +98,61 @@ public class CreateSnapshotRequest {
         private Builder() {
         }
 
-        /** @param backend CoW backend ({@code "xfs"} | {@code "s3"}) @return this builder */
+        /**
+         * @param backend CoW 后端（{@code "xfs"} | {@code "s3"}）
+         * @return 当前建造器
+         */
         public Builder backend(String backend) {
             this.backend = backend;
             return this;
         }
 
-        /** @param keepMemory deprecated memory flag @return this builder */
+        /**
+         * @param keepMemory 已弃用的内存保留标志
+         * @return 当前建造器
+         */
         public Builder keepMemory(Boolean keepMemory) {
             this.keepMemory = keepMemory;
             return this;
         }
 
-        /** @param memory E2B memory flag @return this builder */
+        /**
+         * @param memory E2B 内存保留标志
+         * @return 当前建造器
+         */
         public Builder memory(Boolean memory) {
             this.memory = memory;
             return this;
         }
 
-        /** @param mode snapshot mode string @return this builder */
+        /**
+         * @param mode 快照模式字符串
+         * @return 当前建造器
+         */
         public Builder mode(String mode) {
             this.mode = mode;
             return this;
         }
 
-        /** @param mode snapshot mode enum @return this builder */
+        /**
+         * @param mode 快照模式枚举
+         * @return 当前建造器
+         */
         public Builder mode(SnapshotMode mode) {
             this.mode = mode == null ? null : mode.getValue();
             return this;
         }
 
-        /** @param name snapshot name @return this builder */
+        /**
+         * @param name 快照名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @return a new {@link CreateSnapshotRequest} */
+        /** @return 新的 {@link CreateSnapshotRequest} 实例 */
         public CreateSnapshotRequest build() {
             return new CreateSnapshotRequest(this);
         }

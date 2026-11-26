@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Status response returned by {@code GET /templates/{templateId}/builds/{buildId}/status}.
+ * {@code GET /templates/{templateId}/builds/{buildId}/status} 返回的构建状态响应。
  */
 public class TemplateBuildStatus {
     private String buildId;
@@ -13,7 +13,7 @@ public class TemplateBuildStatus {
     private String message;
 
     /**
-     * Creates an empty {@link TemplateBuildStatus}.
+     * 创建空的 {@link TemplateBuildStatus} 实例。
      */
     public TemplateBuildStatus() {
     }
@@ -26,32 +26,32 @@ public class TemplateBuildStatus {
         this.message = builder.message;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return build identifier */
+    /** @return 构建任务 ID */
     public String getBuildId() {
         return buildId;
     }
 
-    /** @return template identifier */
+    /** @return 模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return build status */
+    /** @return 当前构建状态 */
     public String getStatus() {
         return status;
     }
 
-    /** @return build progress percentage */
+    /** @return 当前进度百分比（0..100） */
     public Integer getProgress() {
         return progress;
     }
 
-    /** @return status message */
+    /** @return 状态附带描述消息 */
     public String getMessage() {
         return message;
     }
@@ -87,7 +87,7 @@ public class TemplateBuildStatus {
                 '}';
     }
 
-    /** Builder for {@link TemplateBuildStatus}. */
+    /** {@link TemplateBuildStatus} 的建造器。 */
     public static final class Builder {
         private String buildId;
         private String templateId;
@@ -98,37 +98,52 @@ public class TemplateBuildStatus {
         private Builder() {
         }
 
-        /** @param buildId build ID @return this builder */
+        /**
+         * @param buildId 构建任务 ID
+         * @return 当前建造器
+         */
         public Builder buildId(String buildId) {
             this.buildId = buildId;
             return this;
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param status status @return this builder */
+        /**
+         * @param status 构建状态
+         * @return 当前建造器
+         */
         public Builder status(String status) {
             this.status = status;
             return this;
         }
 
-        /** @param progress progress @return this builder */
+        /**
+         * @param progress 构建进度百分比
+         * @return 当前建造器
+         */
         public Builder progress(Integer progress) {
             this.progress = progress;
             return this;
         }
 
-        /** @param message message @return this builder */
+        /**
+         * @param message 状态描述消息
+         * @return 当前建造器
+         */
         public Builder message(String message) {
             this.message = message;
             return this;
         }
 
-        /** @return a new {@link TemplateBuildStatus} */
+        /** @return 新的 {@link TemplateBuildStatus} 实例 */
         public TemplateBuildStatus build() {
             return new TemplateBuildStatus(this);
         }

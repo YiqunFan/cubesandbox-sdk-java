@@ -3,13 +3,13 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Response returned by {@code POST /templates/compat/{templateId}/adopt-baseline}.
+ * {@code POST /templates/compat/{templateId}/adopt-baseline} 采纳基线操作响应。
  */
 public class TemplateCompatAdoptResponse {
     private Integer updated;
 
     /**
-     * Creates an empty {@link TemplateCompatAdoptResponse}.
+     * 创建空的 {@link TemplateCompatAdoptResponse} 实例。
      */
     public TemplateCompatAdoptResponse() {
     }
@@ -18,12 +18,12 @@ public class TemplateCompatAdoptResponse {
         this.updated = builder.updated;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return number of UNKNOWN replicas adopted to the current baseline */
+    /** @return 被更新并采纳为当前基线的 {@code UNKNOWN} 状态副本数量 */
     public Integer getUpdated() {
         return updated;
     }
@@ -49,20 +49,23 @@ public class TemplateCompatAdoptResponse {
         return "TemplateCompatAdoptResponse{updated=" + updated + '}';
     }
 
-    /** Builder for {@link TemplateCompatAdoptResponse}. */
+    /** {@link TemplateCompatAdoptResponse} 的建造器。 */
     public static final class Builder {
         private Integer updated;
 
         private Builder() {
         }
 
-        /** @param updated updated replica count @return this builder */
+        /**
+         * @param updated 更新的副本数量
+         * @return 当前建造器
+         */
         public Builder updated(Integer updated) {
             this.updated = updated;
             return this;
         }
 
-        /** @return a new {@link TemplateCompatAdoptResponse} */
+        /** @return 新的 {@link TemplateCompatAdoptResponse} 实例 */
         public TemplateCompatAdoptResponse build() {
             return new TemplateCompatAdoptResponse(this);
         }

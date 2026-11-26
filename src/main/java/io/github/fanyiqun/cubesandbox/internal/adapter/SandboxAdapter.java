@@ -54,12 +54,26 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Converts between public sandbox DTOs and generated OpenAPI models.
+ * 沙箱领域模型适配器。
+ *
+ * <p>负责沙箱创建（V1/V2）、连接、分叉、网络策略、日志、探针、重启状态及分叉结果等所有 DTO 的双向映射，
+ * 并在内部屏蔽 {@code JsonNullable}、{@code SandboxAutoResume} 多态 {@code oneOf} 包装、
+ * {@code EgressRulesInput / SandboxNetworkRulesInput} 双形态规则结构以及响应头分页游标提取细节。</p>
  */
 public final class SandboxAdapter {
     private SandboxAdapter() {
     }
 
+    /**
+     * 将门面层 V1 创建沙箱请求转换为生成层 {@link NewSandbox}。
+     *
+     * <p>注：生成层可选字段多为 {@code JsonNullable}，此处仅在源字段非 {@code null} 时调用 setter，
+     * 避免将未赋值字段错误标记为 {@code JsonNullable.of(null)} 而向服务端发送显式 {@code null}。</p>
+     *
+     * @param src 门面层创建沙箱请求（不可为 {@code null}）
+     * @return 生成层请求对象
+     * @throws IllegalArgumentException 当 {@code src} 为 {@code null} 时抛出
+     */
     public static NewSandbox toGenerated(CreateSandboxRequest src) {
         if (src == null) {
             throw new IllegalArgumentException("CreateSandboxRequest must not be null");
@@ -117,6 +131,13 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层 V2 创建沙箱请求转换为生成层 {@link NewSandboxV2}。
+     *
+     * @param src 门面层 V2 创建沙箱请求（不可为 {@code null}）
+     * @return 生成层请求对象
+     * @throws IllegalArgumentException 当 {@code src} 为 {@code null} 时抛出
+     */
     public static NewSandboxV2 toGenerated(CreateSandboxV2Request src) {
         if (src == null) {
             throw new IllegalArgumentException("CreateSandboxV2Request must not be null");
@@ -177,6 +198,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层连接沙箱请求转换为生成层 {@link ConnectSandbox}。
+     *
+     * @param src 连接沙箱请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static ConnectSandbox toGenerated(ConnectSandboxRequest src) {
         ConnectSandbox target = new ConnectSandbox();
         if (src != null && src.getTimeout() != null) {
@@ -185,6 +212,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层 V2 连接沙箱请求转换为生成层 {@link ConnectSandboxV2}。
+     *
+     * @param src V2 连接沙箱请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static ConnectSandboxV2 toGenerated(ConnectSandboxV2Request src) {
         ConnectSandboxV2 target = new ConnectSandboxV2();
         if (src == null) {
@@ -199,6 +232,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层分叉沙箱请求转换为生成层 {@link ForkRequest}。
+     *
+     * @param src 分叉请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static ForkRequest toGenerated(ForkSandboxRequest src) {
         ForkRequest target = new ForkRequest();
         if (src == null) {
@@ -216,6 +255,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层更新网络策略请求转换为生成层 {@link UpdateSandboxNetworkRequest}。
+     *
+     * @param src 更新网络策略请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static UpdateSandboxNetworkRequest toGenerated(
             io.github.fanyiqun.cubesandbox.model.UpdateSandboxNetworkRequest src) {
         UpdateSandboxNetworkRequest target = new UpdateSandboxNetworkRequest();
@@ -237,6 +282,7 @@ public final class SandboxAdapter {
         if (src.getMaskRequestHost() != null) {
             target.setMaskRequestHost(src.getMaskRequestHost());
         }
+        // 根据调用方提供的是规范 L7 规则列表还是 E2B host 映射，路由生成对应形态的 rules 载荷
         Object rulesPayload = toGeneratedRules(src.getRules(), src.getHostRules());
         if (rulesPayload != null) {
             target.setRules(rulesPayload);
@@ -244,6 +290,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层续期请求转换为生成层 {@link RefreshRequest}。
+     *
+     * @param src 续期请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static RefreshRequest toGenerated(RefreshSandboxRequest src) {
         RefreshRequest target = new RefreshRequest();
         if (src != null && src.getDuration() != null) {
@@ -252,6 +304,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将已弃用的门面层恢复沙箱请求转换为生成层 {@link ResumedSandbox}。
+     *
+     * @param src 恢复请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     @SuppressWarnings("deprecation")
     public static ResumedSandbox toGenerated(ResumeSandboxRequest src) {
         ResumedSandbox target = new ResumedSandbox();
@@ -267,6 +325,13 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将门面层超时设置请求转换为生成层 {@link SetTimeoutRequest}。
+     *
+     * @param src 超时设置请求（不可为 {@code null}）
+     * @return 生成层请求对象
+     * @throws IllegalArgumentException 当 {@code src} 为 {@code null} 时抛出
+     */
     public static SetTimeoutRequest toGenerated(SetSandboxTimeoutRequest src) {
         if (src == null) {
             throw new IllegalArgumentException("SetSandboxTimeoutRequest must not be null");
@@ -276,6 +341,12 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 将生成层 {@link Sandbox} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.Sandbox}。
+     *
+     * @param src 生成层沙箱连接信息（可为 {@code null}）
+     * @return 门面层沙箱连接信息；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.Sandbox fromGenerated(Sandbox src) {
         if (src == null) {
             return null;
@@ -292,6 +363,12 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link ListedSandbox} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.ListedSandbox}。
+     *
+     * @param src 生成层沙箱列表摘要项（可为 {@code null}）
+     * @return 门面层沙箱列表摘要项；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.ListedSandbox fromGenerated(ListedSandbox src) {
         if (src == null) {
             return null;
@@ -315,6 +392,12 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 批量将生成层沙箱摘要列表转换为门面层列表。
+     *
+     * @param src 生成层沙箱摘要列表（为 {@code null} 时返回空不可变列表）
+     * @return 门面层沙箱摘要列表
+     */
     public static List<io.github.fanyiqun.cubesandbox.model.ListedSandbox> fromGeneratedListed(List<ListedSandbox> src) {
         if (src == null) {
             return Collections.emptyList();
@@ -322,6 +405,12 @@ public final class SandboxAdapter {
         return src.stream().map(SandboxAdapter::fromGenerated).toList();
     }
 
+    /**
+     * 将生成层 {@link SandboxDetail} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.SandboxDetail}。
+     *
+     * @param src 生成层沙箱详情（可为 {@code null}）
+     * @return 门面层沙箱详情；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.SandboxDetail fromGenerated(SandboxDetail src) {
         if (src == null) {
             return null;
@@ -347,6 +436,12 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 批量将生成层分叉结果列表转换为门面层列表。
+     *
+     * @param src 生成层分叉结果列表（为 {@code null} 时返回空不可变列表）
+     * @return 门面层分叉结果列表
+     */
     public static List<io.github.fanyiqun.cubesandbox.model.ForkResult> fromGeneratedForkResults(List<ForkResult> src) {
         if (src == null) {
             return Collections.emptyList();
@@ -354,6 +449,12 @@ public final class SandboxAdapter {
         return src.stream().map(SandboxAdapter::fromGenerated).toList();
     }
 
+    /**
+     * 将生成层 {@link ForkResult} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.ForkResult}。
+     *
+     * @param src 生成层单项分叉结果（可为 {@code null}）
+     * @return 门面层单项分叉结果；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.ForkResult fromGenerated(ForkResult src) {
         if (src == null) {
             return null;
@@ -364,6 +465,12 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层旧版 {@link SandboxLogs} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.SandboxLogs}。
+     *
+     * @param src 生成层旧版日志响应（可为 {@code null}）
+     * @return 门面层日志响应；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.SandboxLogs fromGenerated(SandboxLogs src) {
         if (src == null) {
             return null;
@@ -380,6 +487,12 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link SandboxLogsV2Response} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.SandboxLogsV2Response}。
+     *
+     * @param src 生成层 V2 日志响应（可为 {@code null}）
+     * @return 门面层 V2 日志响应；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.SandboxLogsV2Response fromGenerated(SandboxLogsV2Response src) {
         if (src == null) {
             return null;
@@ -392,6 +505,16 @@ public final class SandboxAdapter {
                 .build();
     }
 
+    /**
+     * 大小写不敏感地从 HTTP 响应头 Map 中提取指定头部的首个非空白值。
+     *
+     * <p>主要用于 {@code listV2} 与 {@code SnapshotsClient.list} 提取分页游标 {@code x-next-token}，
+     * 避免代理或网关修改响应头大小写导致漏取。</p>
+     *
+     * @param headers      HTTP 响应头映射
+     * @param targetHeader 目标响应头名称
+     * @return 首个非空白响应头值；未命中或值全为空白时返回 {@code null}
+     */
     public static String extractHeader(Map<String, List<String>> headers, String targetHeader) {
         if (headers == null || targetHeader == null) {
             return null;
@@ -408,6 +531,10 @@ public final class SandboxAdapter {
         return null;
     }
 
+    /**
+     * 将门面层 {@link io.github.fanyiqun.cubesandbox.model.SandboxAutoResume} 适配为生成层多态 {@code oneOf} 模型。
+     * 根据 {@code objectForm} 决定序列化为 {@code {"enabled": ...}} 对象还是裸布尔值。
+     */
     private static SandboxAutoResume toGenerated(io.github.fanyiqun.cubesandbox.model.SandboxAutoResume src) {
         if (src.isObjectForm()) {
             return new SandboxAutoResume(new SandboxAutoResumeOneOf().enabled(src.isEnabled()));
@@ -477,6 +604,14 @@ public final class SandboxAdapter {
         return target;
     }
 
+    /**
+     * 处理网络规则的双形态结构（{@code EgressRulesInput / SandboxNetworkRulesInput}）：
+     * <ul>
+     *   <li>当 {@code rules} 非空时，转换为 CubeSandbox 规范的有序 L7 {@code List<EgressRule>}；</li>
+     *   <li>否则当 {@code hostRules} 非空时，转换为 E2B 兼容的按 Host 分组的 {@code Map<String, List<E2BNetworkRule>>}。</li>
+     * </ul>
+     * 由于 OpenAPI 生成时通过 {@code schemaMapping} 将联合类型映射为 {@code Object}，此处返回匹配的对象交由 Jackson 序列化。
+     */
     private static Object toGeneratedRules(
             List<io.github.fanyiqun.cubesandbox.model.EgressRule> rules,
             Map<String, List<NetworkHostRule>> hostRules) {

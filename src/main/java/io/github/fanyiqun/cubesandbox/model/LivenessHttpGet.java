@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * HTTP GET action configuration for a sandbox {@link LivenessProbe}.
+ * 沙箱存活探针 {@link LivenessProbe} 中的 HTTP GET 检查配置。
  */
 public class LivenessHttpGet {
     private String path;
     private Integer port;
 
     /**
-     * Creates an empty {@link LivenessHttpGet}.
+     * 创建空的 {@link LivenessHttpGet} 实例。
      */
     public LivenessHttpGet() {
     }
@@ -21,27 +21,27 @@ public class LivenessHttpGet {
     }
 
     /**
-     * Returns a new builder for {@link LivenessHttpGet}.
+     * 返回 {@link LivenessHttpGet} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the HTTP request path.
+     * 返回 HTTP 探测请求路径。
      *
-     * @return probe path, or {@code null}
+     * @return 探测路径，未设置时返回 {@code null}
      */
     public String getPath() {
         return path;
     }
 
     /**
-     * Returns the target TCP port.
+     * 返回目标探测 TCP 端口号。
      *
-     * @return probe port
+     * @return 探测端口号
      */
     public Integer getPort() {
         return port;
@@ -72,7 +72,7 @@ public class LivenessHttpGet {
     }
 
     /**
-     * Builder for {@link LivenessHttpGet}.
+     * {@link LivenessHttpGet} 的建造器。
      */
     public static final class Builder {
         private String path;
@@ -82,10 +82,10 @@ public class LivenessHttpGet {
         }
 
         /**
-         * Sets the HTTP path to probe.
+         * 设置要探测的 HTTP 请求路径。
          *
-         * @param path probe path
-         * @return this builder
+         * @param path 探测路径（如 {@code /healthz}）
+         * @return 当前建造器
          */
         public Builder path(String path) {
             this.path = path;
@@ -93,10 +93,10 @@ public class LivenessHttpGet {
         }
 
         /**
-         * Sets the target TCP port.
+         * 设置目标探测 TCP 端口号。
          *
-         * @param port probe port
-         * @return this builder
+         * @param port 探测端口号
+         * @return 当前建造器
          */
         public Builder port(Integer port) {
             this.port = port;
@@ -104,9 +104,9 @@ public class LivenessHttpGet {
         }
 
         /**
-         * Builds the {@link LivenessHttpGet}.
+         * 构建 {@link LivenessHttpGet} 实例。
          *
-         * @return a new {@link LivenessHttpGet}
+         * @return 新的 {@link LivenessHttpGet} 实例
          */
         public LivenessHttpGet build() {
             return new LivenessHttpGet(this);

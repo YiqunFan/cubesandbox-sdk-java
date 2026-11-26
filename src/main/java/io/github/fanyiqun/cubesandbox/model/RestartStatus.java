@@ -4,7 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
- * Node-local restart bookkeeping status for a sandbox.
+ * 沙箱所在节点记录的本地重启追踪状态信息。
  */
 public class RestartStatus {
     private Integer lastExitCode;
@@ -18,7 +18,7 @@ public class RestartStatus {
     private String restartState;
 
     /**
-     * Creates an empty {@link RestartStatus}.
+     * 创建空的 {@link RestartStatus} 实例。
      */
     public RestartStatus() {
     }
@@ -36,55 +36,55 @@ public class RestartStatus {
     }
 
     /**
-     * Returns a new builder for {@link RestartStatus}.
+     * 返回 {@link RestartStatus} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return last container exit code */
+    /** @return 最近一次容器退出的退出码 */
     public Integer getLastExitCode() {
         return lastExitCode;
     }
 
-    /** @return last exit reason */
+    /** @return 最近一次退出的原因说明 */
     public String getLastExitReason() {
         return lastExitReason;
     }
 
-    /** @return timestamp of the last failed restart */
+    /** @return 最近一次重启失败的时间戳 */
     public OffsetDateTime getLastFailedRestartAt() {
         return lastFailedRestartAt;
     }
 
-    /** @return timestamp of the last restart attempt */
+    /** @return 最近一次尝试重启的时间戳 */
     public OffsetDateTime getLastRestartAt() {
         return lastRestartAt;
     }
 
-    /** @return timestamp of the last successful restart */
+    /** @return 最近一次成功重启的时间戳 */
     public OffsetDateTime getLastSuccessfulRestartAt() {
         return lastSuccessfulRestartAt;
     }
 
-    /** @return scheduled timestamp of the next restart attempt */
+    /** @return 计划中的下一次重启时间戳 */
     public OffsetDateTime getNextRestartAt() {
         return nextRestartAt;
     }
 
-    /** @return cumulative restart count */
+    /** @return 累计重启次数 */
     public Integer getRestartCount() {
         return restartCount;
     }
 
-    /** @return configured restart policy */
+    /** @return 当前配置的重启策略（如 {@code Never}、{@code OnFailure}、{@code Always}） */
     public String getRestartPolicy() {
         return restartPolicy;
     }
 
-    /** @return current restart state */
+    /** @return 当前重启状态机状态 */
     public String getRestartState() {
         return restartState;
     }
@@ -126,7 +126,7 @@ public class RestartStatus {
     }
 
     /**
-     * Builder for {@link RestartStatus}.
+     * {@link RestartStatus} 的建造器。
      */
     public static final class Builder {
         private Integer lastExitCode;
@@ -142,61 +142,88 @@ public class RestartStatus {
         private Builder() {
         }
 
-        /** @param lastExitCode last exit code @return this builder */
+        /**
+         * @param lastExitCode 最近退出码
+         * @return 当前建造器
+         */
         public Builder lastExitCode(Integer lastExitCode) {
             this.lastExitCode = lastExitCode;
             return this;
         }
 
-        /** @param lastExitReason last exit reason @return this builder */
+        /**
+         * @param lastExitReason 最近退出原因
+         * @return 当前建造器
+         */
         public Builder lastExitReason(String lastExitReason) {
             this.lastExitReason = lastExitReason;
             return this;
         }
 
-        /** @param lastFailedRestartAt last failed restart timestamp @return this builder */
+        /**
+         * @param lastFailedRestartAt 最近失败重启时间
+         * @return 当前建造器
+         */
         public Builder lastFailedRestartAt(OffsetDateTime lastFailedRestartAt) {
             this.lastFailedRestartAt = lastFailedRestartAt;
             return this;
         }
 
-        /** @param lastRestartAt last restart timestamp @return this builder */
+        /**
+         * @param lastRestartAt 最近尝试重启时间
+         * @return 当前建造器
+         */
         public Builder lastRestartAt(OffsetDateTime lastRestartAt) {
             this.lastRestartAt = lastRestartAt;
             return this;
         }
 
-        /** @param lastSuccessfulRestartAt last successful restart timestamp @return this builder */
+        /**
+         * @param lastSuccessfulRestartAt 最近成功重启时间
+         * @return 当前建造器
+         */
         public Builder lastSuccessfulRestartAt(OffsetDateTime lastSuccessfulRestartAt) {
             this.lastSuccessfulRestartAt = lastSuccessfulRestartAt;
             return this;
         }
 
-        /** @param nextRestartAt next scheduled restart timestamp @return this builder */
+        /**
+         * @param nextRestartAt 下次计划重启时间
+         * @return 当前建造器
+         */
         public Builder nextRestartAt(OffsetDateTime nextRestartAt) {
             this.nextRestartAt = nextRestartAt;
             return this;
         }
 
-        /** @param restartCount restart count @return this builder */
+        /**
+         * @param restartCount 累计重启次数
+         * @return 当前建造器
+         */
         public Builder restartCount(Integer restartCount) {
             this.restartCount = restartCount;
             return this;
         }
 
-        /** @param restartPolicy restart policy @return this builder */
+        /**
+         * @param restartPolicy 重启策略
+         * @return 当前建造器
+         */
         public Builder restartPolicy(String restartPolicy) {
             this.restartPolicy = restartPolicy;
             return this;
         }
 
-        /** @param restartState restart state @return this builder */
+        /**
+         * @param restartState 当前重启状态
+         * @return 当前建造器
+         */
         public Builder restartState(String restartState) {
             this.restartState = restartState;
             return this;
         }
 
-        /** @return a new {@link RestartStatus} */
+        /** @return 新的 {@link RestartStatus} 实例 */
         public RestartStatus build() {
             return new RestartStatus(this);
         }

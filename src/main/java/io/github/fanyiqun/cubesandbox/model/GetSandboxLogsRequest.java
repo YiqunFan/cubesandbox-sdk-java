@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Query parameters for fetching legacy sandbox logs via {@code GET /sandboxes/{sandboxId}/logs}.
+ * {@code GET /sandboxes/{sandboxId}/logs} 旧版沙箱日志查询请求参数。
  */
 public class GetSandboxLogsRequest {
     private Long start;
     private Integer limit;
 
     /**
-     * Creates an empty {@link GetSandboxLogsRequest}.
+     * 创建空的 {@link GetSandboxLogsRequest} 实例。
      */
     public GetSandboxLogsRequest() {
     }
@@ -20,17 +20,17 @@ public class GetSandboxLogsRequest {
         this.limit = builder.limit;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return start timestamp/offset */
+    /** @return 起始时间戳或偏移量 */
     public Long getStart() {
         return start;
     }
 
-    /** @return max log lines */
+    /** @return 最大返回日志条数 */
     public Integer getLimit() {
         return limit;
     }
@@ -56,7 +56,7 @@ public class GetSandboxLogsRequest {
         return "GetSandboxLogsRequest{start=" + start + ", limit=" + limit + '}';
     }
 
-    /** Builder for {@link GetSandboxLogsRequest}. */
+    /** {@link GetSandboxLogsRequest} 的建造器。 */
     public static final class Builder {
         private Long start;
         private Integer limit;
@@ -64,19 +64,25 @@ public class GetSandboxLogsRequest {
         private Builder() {
         }
 
-        /** @param start start offset @return this builder */
+        /**
+         * @param start 起始偏移量/时间戳
+         * @return 当前建造器
+         */
         public Builder start(Long start) {
             this.start = start;
             return this;
         }
 
-        /** @param limit max items @return this builder */
+        /**
+         * @param limit 最大返回条数
+         * @return 当前建造器
+         */
         public Builder limit(Integer limit) {
             this.limit = limit;
             return this;
         }
 
-        /** @return a new {@link GetSandboxLogsRequest} */
+        /** @return 新的 {@link GetSandboxLogsRequest} 实例 */
         public GetSandboxLogsRequest build() {
             return new GetSandboxLogsRequest(this);
         }

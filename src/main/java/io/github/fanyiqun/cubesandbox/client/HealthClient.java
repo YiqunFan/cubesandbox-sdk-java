@@ -1,12 +1,13 @@
 package io.github.fanyiqun.cubesandbox.client;
 
+import io.github.fanyiqun.cubesandbox.exception.CubeSandboxException;
 import io.github.fanyiqun.cubesandbox.internal.adapter.ApiExecutor;
 import io.github.fanyiqun.cubesandbox.internal.adapter.HealthAdapter;
 import io.github.fanyiqun.cubesandbox.internal.generated.api.HandlersHealthApi;
 import io.github.fanyiqun.cubesandbox.model.HealthResponse;
 
 /**
- * Sub-client for CubeSandbox health and liveness endpoints.
+ * 健康检查领域子客户端，对应 CubeSandbox 健康与存活检查接口。
  */
 public final class HealthClient {
     private final HandlersHealthApi api;
@@ -18,9 +19,10 @@ public final class HealthClient {
     }
 
     /**
-     * Checks server health status ({@code GET /health}).
+     * 查询服务端健康状态（{@code GET /health}）。
      *
-     * @return health response
+     * @return 健康检查响应 {@link HealthResponse}
+     * @throws CubeSandboxException 当服务端返回错误状态码或发生网络传输异常时抛出
      */
     public HealthResponse check() {
         return executor.execute(() -> HealthAdapter.fromGenerated(api.health()));

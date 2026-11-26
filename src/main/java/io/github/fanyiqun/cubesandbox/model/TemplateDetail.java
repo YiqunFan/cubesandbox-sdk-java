@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Detailed template response returned by {@code GET /templates/{templateId}} and {@code PUT /templates/{templateId}/alias}.
+ * {@code GET /templates/{templateId}} 与 {@code PUT /templates/{templateId}/alias} 返回的模板详细信息。
  */
 public class TemplateDetail {
     private String templateId;
@@ -23,7 +23,7 @@ public class TemplateDetail {
     private String version;
 
     /**
-     * Creates an empty {@link TemplateDetail}.
+     * 创建空的 {@link TemplateDetail} 实例。
      */
     public TemplateDetail() {
     }
@@ -44,72 +44,72 @@ public class TemplateDetail {
         this.version = builder.version;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return template identifier */
+    /** @return 模板 ID */
     public String getTemplateId() {
         return templateId;
     }
 
-    /** @return whether the template is public */
+    /** @return 是否为公开模板 */
     public Boolean getPublic() {
         return isPublic;
     }
 
-    /** @return template status */
+    /** @return 模板状态 */
     public String getStatus() {
         return status;
     }
 
-    /** @return unmodifiable list of aliases */
+    /** @return 模板别名不可变列表 */
     public List<String> getAliases() {
         return aliases == null ? Collections.emptyList() : Collections.unmodifiableList(aliases);
     }
 
-    /** @return whether public internet access is allowed */
+    /** @return 是否默认允许公网访问 */
     public Boolean getAllowInternetAccess() {
         return allowInternetAccess;
     }
 
-    /** @return original create request payload, if available */
+    /** @return 创建该模板时的原始请求载荷（若可用） */
     public Object getCreateRequest() {
         return createRequest;
     }
 
-    /** @return creation timestamp string */
+    /** @return 创建时间字符串 */
     public String getCreatedAt() {
         return createdAt;
     }
 
-    /** @return instance type */
+    /** @return 实例规格类型 */
     public String getInstanceType() {
         return instanceType;
     }
 
-    /** @return latest create/rebuild job ID */
+    /** @return 最近一次创建或重建的任务 ID */
     public String getJobId() {
         return jobId;
     }
 
-    /** @return last build error message */
+    /** @return 最近一次构建错误信息 */
     public String getLastError() {
         return lastError;
     }
 
-    /** @return network type (e.g. {@code "tap"}) */
+    /** @return 网络模式（如 {@code "tap"}） */
     public String getNetworkType() {
         return networkType;
     }
 
-    /** @return unmodifiable list of node replica descriptors */
+    /** @return 各节点上的副本状态描述不可变列表 */
     public List<Object> getReplicas() {
         return replicas == null ? Collections.emptyList() : Collections.unmodifiableList(replicas);
     }
 
-    /** @return template version */
+    /** @return 模板版本号 */
     public String getVersion() {
         return version;
     }
@@ -154,7 +154,7 @@ public class TemplateDetail {
                 '}';
     }
 
-    /** Builder for {@link TemplateDetail}. */
+    /** {@link TemplateDetail} 的建造器。 */
     public static final class Builder {
         private String templateId;
         private Boolean isPublic;
@@ -173,85 +173,124 @@ public class TemplateDetail {
         private Builder() {
         }
 
-        /** @param templateId template ID @return this builder */
+        /**
+         * @param templateId 模板 ID
+         * @return 当前建造器
+         */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
             return this;
         }
 
-        /** @param isPublic public flag @return this builder */
+        /**
+         * @param isPublic 是否公开
+         * @return 当前建造器
+         */
         public Builder isPublic(Boolean isPublic) {
             this.isPublic = isPublic;
             return this;
         }
 
-        /** @param status template status @return this builder */
+        /**
+         * @param status 模板状态
+         * @return 当前建造器
+         */
         public Builder status(String status) {
             this.status = status;
             return this;
         }
 
-        /** @param aliases template aliases @return this builder */
+        /**
+         * @param aliases 别名列表
+         * @return 当前建造器
+         */
         public Builder aliases(List<String> aliases) {
             this.aliases = aliases;
             return this;
         }
 
-        /** @param allowInternetAccess public internet flag @return this builder */
+        /**
+         * @param allowInternetAccess 是否允许公网访问
+         * @return 当前建造器
+         */
         public Builder allowInternetAccess(Boolean allowInternetAccess) {
             this.allowInternetAccess = allowInternetAccess;
             return this;
         }
 
-        /** @param createRequest original create request object @return this builder */
+        /**
+         * @param createRequest 原始创建请求对象
+         * @return 当前建造器
+         */
         public Builder createRequest(Object createRequest) {
             this.createRequest = createRequest;
             return this;
         }
 
-        /** @param createdAt creation timestamp string @return this builder */
+        /**
+         * @param createdAt 创建时间字符串
+         * @return 当前建造器
+         */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
             return this;
         }
 
-        /** @param instanceType instance type @return this builder */
+        /**
+         * @param instanceType 实例类型
+         * @return 当前建造器
+         */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
             return this;
         }
 
-        /** @param jobId job ID @return this builder */
+        /**
+         * @param jobId 构建任务 ID
+         * @return 当前建造器
+         */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
             return this;
         }
 
-        /** @param lastError last error @return this builder */
+        /**
+         * @param lastError 最近错误信息
+         * @return 当前建造器
+         */
         public Builder lastError(String lastError) {
             this.lastError = lastError;
             return this;
         }
 
-        /** @param networkType network type @return this builder */
+        /**
+         * @param networkType 网络类型
+         * @return 当前建造器
+         */
         public Builder networkType(String networkType) {
             this.networkType = networkType;
             return this;
         }
 
-        /** @param replicas replica list @return this builder */
+        /**
+         * @param replicas 节点副本列表
+         * @return 当前建造器
+         */
         public Builder replicas(List<Object> replicas) {
             this.replicas = replicas;
             return this;
         }
 
-        /** @param version template version @return this builder */
+        /**
+         * @param version 模板版本号
+         * @return 当前建造器
+         */
         public Builder version(String version) {
             this.version = version;
             return this;
         }
 
-        /** @return a new {@link TemplateDetail} */
+        /** @return 新的 {@link TemplateDetail} 实例 */
         public TemplateDetail build() {
             return new TemplateDetail(this);
         }

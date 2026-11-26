@@ -1,12 +1,12 @@
 package io.github.fanyiqun.cubesandbox.model;
 
 /**
- * Action taken when a sandbox idle timeout expires.
+ * 沙箱空闲超时到期后服务端执行的生命周期动作枚举。
  */
 public enum SandboxOnTimeout {
-    /** Terminate and delete the sandbox on timeout. */
+    /** 超时后直接销毁并删除沙箱。 */
     KILL("kill"),
-    /** Pause the sandbox on timeout instead of killing it. */
+    /** 超时后自动暂停沙箱而非销毁。 */
     PAUSE("pause");
 
     private final String value;
@@ -16,19 +16,20 @@ public enum SandboxOnTimeout {
     }
 
     /**
-     * Returns the wire string representation.
+     * 返回协议线格式字符串。
      *
-     * @return wire value
+     * @return 线格式枚举值
      */
     public String getValue() {
         return value;
     }
 
     /**
-     * Resolves a {@link SandboxOnTimeout} from its wire string value.
+     * 根据协议线格式字符串解析对应的 {@link SandboxOnTimeout} 枚举常量。
      *
-     * @param value wire value (may be {@code null})
-     * @return matching enum constant, or {@code null} if {@code value} is {@code null}
+     * @param value 线格式字符串（允许为 {@code null}）
+     * @return 匹配的枚举常量；当 {@code value} 为 {@code null} 时返回 {@code null}
+     * @throws IllegalArgumentException 当传入未知枚举值时抛出
      */
     public static SandboxOnTimeout fromValue(String value) {
         if (value == null) {

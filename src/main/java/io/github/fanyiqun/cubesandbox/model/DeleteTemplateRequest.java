@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Query options for deleting a template or snapshot via {@code DELETE /templates/{templateId}}.
+ * {@code DELETE /templates/{templateId}} 删除模板或快照时的查询参数选项。
  */
 public class DeleteTemplateRequest {
     private String instanceType;
@@ -11,7 +11,7 @@ public class DeleteTemplateRequest {
     private Boolean snapshotOnly;
 
     /**
-     * Creates an empty {@link DeleteTemplateRequest}.
+     * 创建空的 {@link DeleteTemplateRequest} 实例。
      */
     public DeleteTemplateRequest() {
     }
@@ -22,22 +22,22 @@ public class DeleteTemplateRequest {
         this.snapshotOnly = builder.snapshotOnly;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return CubeMaster instance type filter */
+    /** @return CubeMaster 实例类型过滤条件 */
     public String getInstanceType() {
         return instanceType;
     }
 
-    /** @return whether to wait for deletion completion before returning */
+    /** @return 是否同步阻塞等待清理完成后再返回 */
     public Boolean getSync() {
         return sync;
     }
 
-    /** @return whether to match snapshots only and never delete a template */
+    /** @return 是否仅匹配快照（为 {@code true} 时绝不误删模板） */
     public Boolean getSnapshotOnly() {
         return snapshotOnly;
     }
@@ -69,7 +69,7 @@ public class DeleteTemplateRequest {
                 '}';
     }
 
-    /** Builder for {@link DeleteTemplateRequest}. */
+    /** {@link DeleteTemplateRequest} 的建造器。 */
     public static final class Builder {
         private String instanceType;
         private Boolean sync;
@@ -78,25 +78,34 @@ public class DeleteTemplateRequest {
         private Builder() {
         }
 
-        /** @param instanceType instance type filter @return this builder */
+        /**
+         * @param instanceType 实例类型过滤
+         * @return 当前建造器
+         */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
             return this;
         }
 
-        /** @param sync wait synchronously for completion @return this builder */
+        /**
+         * @param sync 是否同步等待删除完成
+         * @return 当前建造器
+         */
         public Builder sync(Boolean sync) {
             this.sync = sync;
             return this;
         }
 
-        /** @param snapshotOnly only match snapshots @return this builder */
+        /**
+         * @param snapshotOnly 是否仅允许删除快照
+         * @return 当前建造器
+         */
         public Builder snapshotOnly(Boolean snapshotOnly) {
             this.snapshotOnly = snapshotOnly;
             return this;
         }
 
-        /** @return a new {@link DeleteTemplateRequest} */
+        /** @return 新的 {@link DeleteTemplateRequest} 实例 */
         public DeleteTemplateRequest build() {
             return new DeleteTemplateRequest(this);
         }

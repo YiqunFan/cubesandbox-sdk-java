@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for creating a persistent volume with plugin input via {@code POST /v2/volumes}.
+ * {@code POST /v2/volumes} V2 创建持久化卷请求体（支持向存储插件透传不透明私有参数）。
  */
 public class CreateVolumeV2Request {
     private String driver;
@@ -11,7 +11,7 @@ public class CreateVolumeV2Request {
     private String privateData;
 
     /**
-     * Creates an empty {@link CreateVolumeV2Request}.
+     * 创建空的 {@link CreateVolumeV2Request} 实例。
      */
     public CreateVolumeV2Request() {
     }
@@ -22,22 +22,22 @@ public class CreateVolumeV2Request {
         this.privateData = builder.privateData;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return volume plugin/driver name */
+    /** @return 存储卷插件/驱动名称 */
     public String getDriver() {
         return driver;
     }
 
-    /** @return volume name */
+    /** @return 持久化卷名称 */
     public String getName() {
         return name;
     }
 
-    /** @return opaque input forwarded to the volume plugin */
+    /** @return 透传给底层存储卷插件的不透明私有参数字符串（线上映射为 {@code private_data}） */
     public String getPrivateData() {
         return privateData;
     }
@@ -62,10 +62,11 @@ public class CreateVolumeV2Request {
 
     @Override
     public String toString() {
+        // 脱敏输出 privateData，防止插件凭证或敏感引用信息写入日志
         return "CreateVolumeV2Request{driver='" + driver + "', name='" + name + "', privateData='***'}";
     }
 
-    /** Builder for {@link CreateVolumeV2Request}. */
+    /** {@link CreateVolumeV2Request} 的建造器。 */
     public static final class Builder {
         private String driver;
         private String name;
@@ -74,25 +75,34 @@ public class CreateVolumeV2Request {
         private Builder() {
         }
 
-        /** @param driver volume driver @return this builder */
+        /**
+         * @param driver 卷驱动名称
+         * @return 当前建造器
+         */
         public Builder driver(String driver) {
             this.driver = driver;
             return this;
         }
 
-        /** @param name volume name @return this builder */
+        /**
+         * @param name 卷名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @param privateData opaque plugin input @return this builder */
+        /**
+         * @param privateData 透传给存储插件的私有参数
+         * @return 当前建造器
+         */
         public Builder privateData(String privateData) {
             this.privateData = privateData;
             return this;
         }
 
-        /** @return a new {@link CreateVolumeV2Request} */
+        /** @return 新的 {@link CreateVolumeV2Request} 实例 */
         public CreateVolumeV2Request build() {
             return new CreateVolumeV2Request(this);
         }

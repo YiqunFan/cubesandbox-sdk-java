@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Per-fork failure details inside a {@link ForkResult}.
+ * 批量分叉响应 {@link ForkResult} 中单个分叉实例失败时的错误详情。
  */
 public class ForkError {
     private Integer code;
     private String message;
 
     /**
-     * Creates an empty {@link ForkError}.
+     * 创建空的 {@link ForkError} 实例。
      */
     public ForkError() {
     }
@@ -20,17 +20,17 @@ public class ForkError {
         this.message = builder.message;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return CubeMaster business return code */
+    /** @return CubeMaster 返回的业务错误码 */
     public Integer getCode() {
         return code;
     }
 
-    /** @return error description */
+    /** @return 错误详情描述 */
     public String getMessage() {
         return message;
     }
@@ -56,7 +56,7 @@ public class ForkError {
         return "ForkError{code=" + code + ", message='" + message + "'}";
     }
 
-    /** Builder for {@link ForkError}. */
+    /** {@link ForkError} 的建造器。 */
     public static final class Builder {
         private Integer code;
         private String message;
@@ -64,19 +64,25 @@ public class ForkError {
         private Builder() {
         }
 
-        /** @param code business error code @return this builder */
+        /**
+         * @param code 业务错误码
+         * @return 当前建造器
+         */
         public Builder code(Integer code) {
             this.code = code;
             return this;
         }
 
-        /** @param message error message @return this builder */
+        /**
+         * @param message 错误信息
+         * @return 当前建造器
+         */
         public Builder message(String message) {
             this.message = message;
             return this;
         }
 
-        /** @return a new {@link ForkError} */
+        /** @return 新的 {@link ForkError} 实例 */
         public ForkError build() {
             return new ForkError(this);
         }

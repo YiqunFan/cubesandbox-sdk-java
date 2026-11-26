@@ -4,14 +4,14 @@ import java.time.OffsetDateTime;
 import java.util.Objects;
 
 /**
- * Single raw log line returned by {@code GET /sandboxes/{sandboxId}/logs}.
+ * {@code GET /sandboxes/{sandboxId}/logs} 返回的单行原始沙箱日志。
  */
 public class SandboxLog {
     private OffsetDateTime timestamp;
     private String line;
 
     /**
-     * Creates an empty {@link SandboxLog}.
+     * 创建空的 {@link SandboxLog} 实例。
      */
     public SandboxLog() {
     }
@@ -21,17 +21,17 @@ public class SandboxLog {
         this.line = builder.line;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return log timestamp */
+    /** @return 日志产生时间戳 */
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    /** @return raw log line */
+    /** @return 原始日志文本行 */
     public String getLine() {
         return line;
     }
@@ -57,7 +57,7 @@ public class SandboxLog {
         return "SandboxLog{timestamp=" + timestamp + ", line='" + line + "'}";
     }
 
-    /** Builder for {@link SandboxLog}. */
+    /** {@link SandboxLog} 的建造器。 */
     public static final class Builder {
         private OffsetDateTime timestamp;
         private String line;
@@ -65,19 +65,25 @@ public class SandboxLog {
         private Builder() {
         }
 
-        /** @param timestamp log timestamp @return this builder */
+        /**
+         * @param timestamp 日志时间戳
+         * @return 当前建造器
+         */
         public Builder timestamp(OffsetDateTime timestamp) {
             this.timestamp = timestamp;
             return this;
         }
 
-        /** @param line log line @return this builder */
+        /**
+         * @param line 原始日志文本
+         * @return 当前建造器
+         */
         public Builder line(String line) {
             this.line = line;
             return this;
         }
 
-        /** @return a new {@link SandboxLog} */
+        /** @return 新的 {@link SandboxLog} 实例 */
         public SandboxLog build() {
             return new SandboxLog(this);
         }

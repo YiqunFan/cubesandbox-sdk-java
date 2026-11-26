@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Summary metrics of the template compatibility matrix.
+ * 模板兼容性矩阵中的全局汇总统计指标。
  */
 public class TemplateCompatSummary {
     private Integer affectedNodes;
@@ -13,7 +13,7 @@ public class TemplateCompatSummary {
     private Integer unknownReplicas;
 
     /**
-     * Creates an empty {@link TemplateCompatSummary}.
+     * 创建空的 {@link TemplateCompatSummary} 实例。
      */
     public TemplateCompatSummary() {
     }
@@ -26,32 +26,32 @@ public class TemplateCompatSummary {
         this.unknownReplicas = builder.unknownReplicas;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return number of affected nodes */
+    /** @return 受兼容性问题影响的节点数量 */
     public Integer getAffectedNodes() {
         return affectedNodes;
     }
 
-    /** @return number of missing replicas */
+    /** @return 缺失副本数量 */
     public Integer getMissingReplicas() {
         return missingReplicas;
     }
 
-    /** @return number of stale replicas */
+    /** @return 过期（版本不兼容）副本数量 */
     public Integer getStaleReplicas() {
         return staleReplicas;
     }
 
-    /** @return number of stale templates */
+    /** @return 存在过期副本的模板数量 */
     public Integer getStaleTemplates() {
         return staleTemplates;
     }
 
-    /** @return number of unknown replicas */
+    /** @return 状态未知的副本数量 */
     public Integer getUnknownReplicas() {
         return unknownReplicas;
     }
@@ -87,7 +87,7 @@ public class TemplateCompatSummary {
                 '}';
     }
 
-    /** Builder for {@link TemplateCompatSummary}. */
+    /** {@link TemplateCompatSummary} 的建造器。 */
     public static final class Builder {
         private Integer affectedNodes;
         private Integer missingReplicas;
@@ -98,37 +98,52 @@ public class TemplateCompatSummary {
         private Builder() {
         }
 
-        /** @param affectedNodes affected node count @return this builder */
+        /**
+         * @param affectedNodes 受影响节点数
+         * @return 当前建造器
+         */
         public Builder affectedNodes(Integer affectedNodes) {
             this.affectedNodes = affectedNodes;
             return this;
         }
 
-        /** @param missingReplicas missing replica count @return this builder */
+        /**
+         * @param missingReplicas 缺失副本数
+         * @return 当前建造器
+         */
         public Builder missingReplicas(Integer missingReplicas) {
             this.missingReplicas = missingReplicas;
             return this;
         }
 
-        /** @param staleReplicas stale replica count @return this builder */
+        /**
+         * @param staleReplicas 过期副本数
+         * @return 当前建造器
+         */
         public Builder staleReplicas(Integer staleReplicas) {
             this.staleReplicas = staleReplicas;
             return this;
         }
 
-        /** @param staleTemplates stale template count @return this builder */
+        /**
+         * @param staleTemplates 过期模板数
+         * @return 当前建造器
+         */
         public Builder staleTemplates(Integer staleTemplates) {
             this.staleTemplates = staleTemplates;
             return this;
         }
 
-        /** @param unknownReplicas unknown replica count @return this builder */
+        /**
+         * @param unknownReplicas 未知副本数
+         * @return 当前建造器
+         */
         public Builder unknownReplicas(Integer unknownReplicas) {
             this.unknownReplicas = unknownReplicas;
             return this;
         }
 
-        /** @return a new {@link TemplateCompatSummary} */
+        /** @return 新的 {@link TemplateCompatSummary} 实例 */
         public TemplateCompatSummary build() {
             return new TemplateCompatSummary(this);
         }

@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Query parameters for fetching structured v2 sandbox logs via {@code GET /v2/sandboxes/{sandboxId}/logs}.
+ * {@code GET /v2/sandboxes/{sandboxId}/logs} V2 结构化沙箱日志查询请求参数。
  */
 public class GetSandboxLogsV2Request {
     private Long cursor;
@@ -11,7 +11,7 @@ public class GetSandboxLogsV2Request {
     private String direction;
 
     /**
-     * Creates an empty {@link GetSandboxLogsV2Request}.
+     * 创建空的 {@link GetSandboxLogsV2Request} 实例。
      */
     public GetSandboxLogsV2Request() {
     }
@@ -22,22 +22,22 @@ public class GetSandboxLogsV2Request {
         this.direction = builder.direction;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return pagination cursor */
+    /** @return 日志分页游标 */
     public Long getCursor() {
         return cursor;
     }
 
-    /** @return max log entries */
+    /** @return 最大返回日志条数 */
     public Integer getLimit() {
         return limit;
     }
 
-    /** @return traversal direction */
+    /** @return 遍历方向（如 {@code forward} 或 {@code backward}） */
     public String getDirection() {
         return direction;
     }
@@ -65,7 +65,7 @@ public class GetSandboxLogsV2Request {
         return "GetSandboxLogsV2Request{cursor=" + cursor + ", limit=" + limit + ", direction='" + direction + "'}";
     }
 
-    /** Builder for {@link GetSandboxLogsV2Request}. */
+    /** {@link GetSandboxLogsV2Request} 的建造器。 */
     public static final class Builder {
         private Long cursor;
         private Integer limit;
@@ -74,25 +74,34 @@ public class GetSandboxLogsV2Request {
         private Builder() {
         }
 
-        /** @param cursor pagination cursor @return this builder */
+        /**
+         * @param cursor 分页游标
+         * @return 当前建造器
+         */
         public Builder cursor(Long cursor) {
             this.cursor = cursor;
             return this;
         }
 
-        /** @param limit max log entries @return this builder */
+        /**
+         * @param limit 最大返回条数
+         * @return 当前建造器
+         */
         public Builder limit(Integer limit) {
             this.limit = limit;
             return this;
         }
 
-        /** @param direction traversal direction @return this builder */
+        /**
+         * @param direction 遍历方向
+         * @return 当前建造器
+         */
         public Builder direction(String direction) {
             this.direction = direction;
             return this;
         }
 
-        /** @return a new {@link GetSandboxLogsV2Request} */
+        /** @return 新的 {@link GetSandboxLogsV2Request} 实例 */
         public GetSandboxLogsV2Request build() {
             return new GetSandboxLogsV2Request(this);
         }

@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for forking a sandbox via {@code POST /sandboxes/{sandboxId}/fork}.
+ * {@code POST /sandboxes/{sandboxId}/fork} 沙箱分叉请求体。
  */
 public class ForkSandboxRequest {
     private Integer count;
@@ -11,7 +11,7 @@ public class ForkSandboxRequest {
     private Integer timeout;
 
     /**
-     * Creates an empty {@link ForkSandboxRequest}.
+     * 创建空的 {@link ForkSandboxRequest} 实例。
      */
     public ForkSandboxRequest() {
     }
@@ -22,22 +22,22 @@ public class ForkSandboxRequest {
         this.timeout = builder.timeout;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return number of forked sandboxes to derive (1..100) */
+    /** @return 要派生分叉出的沙箱数量（范围 1..100） */
     public Integer getCount() {
         return count;
     }
 
-    /** @return snapshot artifact mode for the shared fork snapshot */
+    /** @return 共享分叉快照所使用的快照模式（{@code "full"} 或 {@code "fs-only"}） */
     public String getMode() {
         return mode;
     }
 
-    /** @return optional idle TTL in seconds applied to each forked sandbox */
+    /** @return 为每个分叉沙箱设置的空闲超时时长（单位：秒） */
     public Integer getTimeout() {
         return timeout;
     }
@@ -65,7 +65,7 @@ public class ForkSandboxRequest {
         return "ForkSandboxRequest{count=" + count + ", mode='" + mode + "', timeout=" + timeout + '}';
     }
 
-    /** Builder for {@link ForkSandboxRequest}. */
+    /** {@link ForkSandboxRequest} 的建造器。 */
     public static final class Builder {
         private Integer count;
         private String mode;
@@ -74,31 +74,43 @@ public class ForkSandboxRequest {
         private Builder() {
         }
 
-        /** @param count fork count (1..100) @return this builder */
+        /**
+         * @param count 分叉沙箱数量（1..100）
+         * @return 当前建造器
+         */
         public Builder count(Integer count) {
             this.count = count;
             return this;
         }
 
-        /** @param mode snapshot mode string @return this builder */
+        /**
+         * @param mode 快照模式字符串
+         * @return 当前建造器
+         */
         public Builder mode(String mode) {
             this.mode = mode;
             return this;
         }
 
-        /** @param mode snapshot mode enum @return this builder */
+        /**
+         * @param mode 快照模式枚举
+         * @return 当前建造器
+         */
         public Builder mode(SnapshotMode mode) {
             this.mode = mode == null ? null : mode.getValue();
             return this;
         }
 
-        /** @param timeout idle TTL in seconds @return this builder */
+        /**
+         * @param timeout 分叉沙箱的空闲超时秒数
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @return a new {@link ForkSandboxRequest} */
+        /** @return 新的 {@link ForkSandboxRequest} 实例 */
         public ForkSandboxRequest build() {
             return new ForkSandboxRequest(this);
         }

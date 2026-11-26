@@ -17,16 +17,16 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Main entry point for the CubeSandbox Java SDK.
+ * CubeSandbox Java SDK 统一入口客户端。
  *
- * <p>Instances are thread-safe and immutable once built via {@link #builder()}. Sub-clients are grouped
- * by domain ({@link #health()}, {@link #sandboxes()}, {@link #snapshots()}, {@link #templates()}, and
- * {@link #volumes()}) and hide all internal OpenAPI-generated classes behind stable public models.</p>
+ * <p>实例通过 {@link #builder()} 构建，构建完成后不可变且线程安全，可在多线程间安全共享复用。
+ * 对外按业务域提供 5 个子客户端（{@link #health()}、{@link #sandboxes()}、{@link #snapshots()}、
+ * {@link #templates()} 与 {@link #volumes()}），并将所有底层 OpenAPI 生成类严格隔离在内部层。</p>
  */
 public final class CubeSandboxClient {
-    /** Default HTTP connection timeout. */
+    /** 默认 HTTP TCP 连接超时时间（10 秒）。 */
     public static final Duration DEFAULT_CONNECT_TIMEOUT = Duration.ofSeconds(10);
-    /** Default HTTP read/request timeout. */
+    /** 默认 HTTP 请求读取超时时间（30 秒）。 */
     public static final Duration DEFAULT_READ_TIMEOUT = Duration.ofSeconds(30);
 
     private final String baseUrl;
@@ -42,6 +42,8 @@ public final class CubeSandboxClient {
         this.retryPolicy = builder.resolveRetryPolicy();
 
         ApiClient apiClient = new ApiClient();
+        // 注意：ApiClient.getObjectMapper() 返回的是内部 mapper 的 copy() 副本而非共享引用，
+        // 因此修改 FAIL_ON_UNKNOWN_PROPERTIES 后必须显式调用 setObjectMapper 回写，才能对全局反序列化生效。
         ObjectMapper mapper = apiClient.getObjectMapper()
                 .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         apiClient.setObjectMapper(mapper);
@@ -51,12 +53,14 @@ public final class CubeSandboxClient {
 
         String apiKey = builder.apiKey;
         String bearerToken = builder.bearerToken;
+        // 防御性拷贝并冻结自定义请求头，保证请求拦截器在多线程下读取时不会受外部 Map 修改影响
         Map<String, String> extraHeaders = builder.headers.isEmpty()
                 ? Collections.emptyMap()
                 : Collections.unmodifiableMap(new LinkedHashMap<>(builder.headers));
 
         if (hasText(apiKey) || hasText(bearerToken) || !extraHeaders.isEmpty()) {
             apiClient.setRequestInterceptor(requestBuilder -> {
+                // 先注入标准鉴权头，再应用自定义请求头；若调用方在 extraHeaders 中显式覆盖同名头则以后者为准
                 if (hasText(apiKey)) {
                     requestBuilder.setHeader("X-API-Key", apiKey);
                 }
@@ -76,82 +80,86 @@ public final class CubeSandboxClient {
     }
 
     /**
-     * Returns a new builder for {@link CubeSandboxClient}.
+     * 返回用于配置并创建 {@link CubeSandboxClient} 的建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the normalized base URL configured for this client.
+     * 返回规范化后的服务端基础 URL（已去除末尾多余的 {@code /}）。
      *
-     * @return base URL without trailing slash
+     * @return 规范化后的基础 URL
      */
     public String getBaseUrl() {
         return baseUrl;
     }
 
     /**
-     * Returns the active retry policy configured for this client.
+     * 返回当前客户端生效的重试策略。
      *
-     * @return retry policy
+     * @return 当前重试策略
      */
     public RetryPolicy getRetryPolicy() {
         return retryPolicy;
     }
 
     /**
-     * Returns the health sub-client.
+     * 返回健康检查子客户端。
      *
-     * @return {@link HealthClient}
+     * @return {@link HealthClient} 实例
      */
     public HealthClient health() {
         return healthClient;
     }
 
     /**
-     * Returns the sandboxes sub-client.
+     * 返回沙箱生命周期管理子客户端。
      *
-     * @return {@link SandboxesClient}
+     * @return {@link SandboxesClient} 实例
      */
     public SandboxesClient sandboxes() {
         return sandboxesClient;
     }
 
     /**
-     * Returns the snapshots sub-client.
+     * 返回快照与回滚管理子客户端。
      *
-     * @return {@link SnapshotsClient}
+     * @return {@link SnapshotsClient} 实例
      */
     public SnapshotsClient snapshots() {
         return snapshotsClient;
     }
 
     /**
-     * Returns the templates sub-client.
+     * 返回模板管理、构建与兼容性矩阵子客户端。
      *
-     * @return {@link TemplatesClient}
+     * @return {@link TemplatesClient} 实例
      */
     public TemplatesClient templates() {
         return templatesClient;
     }
 
     /**
-     * Returns the volumes sub-client.
+     * 返回持久化卷管理子客户端。
      *
-     * @return {@link VolumesClient}
+     * @return {@link VolumesClient} 实例
      */
     public VolumesClient volumes() {
         return volumesClient;
     }
 
+    /**
+     * 校验并规范化基础 URL：去除首尾空白及末尾多余的 {@code /}，并确保包含合法的 scheme 与 host。
+     */
     private static String normalizeBaseUrl(String raw) {
         if (!hasText(raw)) {
             throw new IllegalArgumentException("baseUrl must not be null or blank");
         }
         String trimmed = raw.trim();
+        // 避免与生成层路径拼接时出现双斜杠（例如 /cubeapi/v1//health）
         while (trimmed.endsWith("/")) {
             trimmed = trimmed.substring(0, trimmed.length() - 1);
         }
@@ -167,7 +175,7 @@ public final class CubeSandboxClient {
     }
 
     /**
-     * Builder for {@link CubeSandboxClient}.
+     * {@link CubeSandboxClient} 的流式建造器。
      */
     public static final class Builder {
         private String baseUrl;
@@ -184,10 +192,10 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the CubeAPI base URL (required), e.g. {@code https://your-cubesandbox-host/cubeapi/v1}.
+         * 设置 CubeAPI 基础 URL（必填），例如 {@code https://your-cubesandbox-host/cubeapi/v1}。
          *
-         * @param baseUrl base URL including scheme and host
-         * @return this builder
+         * @param baseUrl 包含协议与主机名的基础 URL
+         * @return 当前建造器
          */
         public Builder baseUrl(String baseUrl) {
             this.baseUrl = baseUrl;
@@ -195,10 +203,10 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the API key sent in the {@code X-API-Key} header.
+         * 设置 API Key，每次请求将通过 {@code X-API-Key} 请求头发送。
          *
-         * @param apiKey API key
-         * @return this builder
+         * @param apiKey API Key 密钥
+         * @return 当前建造器
          */
         public Builder apiKey(String apiKey) {
             this.apiKey = apiKey;
@@ -206,10 +214,10 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the JWT/Bearer token sent in the {@code Authorization: Bearer ...} header.
+         * 设置 JWT / Bearer 访问令牌，每次请求将通过 {@code Authorization: Bearer ...} 请求头发送。
          *
-         * @param bearerToken bearer token
-         * @return this builder
+         * @param bearerToken Bearer 令牌
+         * @return 当前建造器
          */
         public Builder bearerToken(String bearerToken) {
             this.bearerToken = bearerToken;
@@ -217,10 +225,11 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the TCP connection timeout.
+         * 设置 TCP 连接建立超时时间。
          *
-         * @param connectTimeout non-null, positive connection timeout
-         * @return this builder
+         * @param connectTimeout 非空且大于 0 的连接超时时长
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当超时时长为空或非正数时抛出
          */
         public Builder connectTimeout(Duration connectTimeout) {
             validateTimeout(connectTimeout, "connectTimeout");
@@ -229,10 +238,11 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the HTTP request/read timeout.
+         * 设置单次 HTTP 请求读取超时时间。
          *
-         * @param readTimeout non-null, positive read timeout
-         * @return this builder
+         * @param readTimeout 非空且大于 0 的读取超时时长
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当超时时长为空或非正数时抛出
          */
         public Builder readTimeout(Duration readTimeout) {
             validateTimeout(readTimeout, "readTimeout");
@@ -241,10 +251,11 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Convenience method setting both connection and read timeouts to the same duration.
+         * 便捷方法：同时将连接超时与读取超时设置为相同值。
          *
-         * @param timeout non-null, positive timeout duration
-         * @return this builder
+         * @param timeout 非空且大于 0 的超时时长
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当超时时长为空或非正数时抛出
          */
         public Builder timeout(Duration timeout) {
             validateTimeout(timeout, "timeout");
@@ -254,10 +265,11 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the maximum number of automatic retries on {@code 503} responses carrying {@code Retry-After}.
+         * 设置遇到 {@code 503} 且携带 {@code Retry-After} 响应头时的最大自动重试次数。
          *
-         * @param maxRetries non-negative retry count
-         * @return this builder
+         * @param maxRetries 非负重试次数（{@code 0} 表示禁用自动重试）
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当 {@code maxRetries < 0} 时抛出
          */
         public Builder maxRetries(int maxRetries) {
             if (maxRetries < 0) {
@@ -268,10 +280,11 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets the upper bound on per-retry sleep delay when honoring {@code Retry-After}.
+         * 设置遵循 {@code Retry-After} 时的单次最大睡眠等待上限。
          *
-         * @param maxRetryDelay non-negative maximum delay
-         * @return this builder
+         * @param maxRetryDelay 非负最大等待时长
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当 {@code maxRetryDelay} 为负数时抛出
          */
         public Builder maxRetryDelay(Duration maxRetryDelay) {
             if (maxRetryDelay != null && maxRetryDelay.isNegative()) {
@@ -282,10 +295,13 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Sets an explicit {@link RetryPolicy}.
+         * 显式指定 {@link RetryPolicy} 对象。
          *
-         * @param retryPolicy retry policy
-         * @return this builder
+         * <p>若同时调用了 {@link #maxRetries(int)} 或 {@link #maxRetryDelay(Duration)}，
+         * 单独设置的字段将覆盖 {@code retryPolicy} 中的对应字段。</p>
+         *
+         * @param retryPolicy 重试策略对象
+         * @return 当前建造器
          */
         public Builder retryPolicy(RetryPolicy retryPolicy) {
             this.retryPolicy = retryPolicy;
@@ -293,11 +309,12 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Adds a custom HTTP header sent with every request.
+         * 添加一个随每次 HTTP 请求发送的自定义请求头。
          *
-         * @param name header name
-         * @param value header value
-         * @return this builder
+         * @param name  请求头名称（非空且非空白）
+         * @param value 请求头值（不可为 {@code null}）
+         * @return 当前建造器
+         * @throws IllegalArgumentException 当请求头名称为空白或值为 {@code null} 时抛出
          */
         public Builder header(String name, String value) {
             if (!hasText(name)) {
@@ -311,10 +328,10 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Adds multiple custom HTTP headers sent with every request.
+         * 批量添加随每次 HTTP 请求发送的自定义请求头。
          *
-         * @param headers header map
-         * @return this builder
+         * @param headers 请求头键值对映射（为 {@code null} 时忽略）
+         * @return 当前建造器
          */
         public Builder headers(Map<String, String> headers) {
             if (headers != null) {
@@ -324,14 +341,18 @@ public final class CubeSandboxClient {
         }
 
         /**
-         * Builds a thread-safe, immutable {@link CubeSandboxClient}.
+         * 构建线程安全且不可变的 {@link CubeSandboxClient} 实例。
          *
-         * @return a new {@link CubeSandboxClient}
+         * @return 新的 {@link CubeSandboxClient} 实例
+         * @throws IllegalArgumentException 当必填的 {@code baseUrl} 非法时抛出
          */
         public CubeSandboxClient build() {
             return new CubeSandboxClient(this);
         }
 
+        /**
+         * 合并显式传入的 {@link RetryPolicy} 与独立覆盖项（{@code maxRetries} / {@code maxRetryDelay}）。
+         */
         private RetryPolicy resolveRetryPolicy() {
             if (retryPolicy != null && maxRetries == null && maxRetryDelay == null) {
                 return retryPolicy;

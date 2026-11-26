@@ -1,16 +1,16 @@
 package io.github.fanyiqun.cubesandbox.model;
 
 /**
- * Severity level of structured sandbox log entries.
+ * 结构化沙箱日志条目的严重级别枚举。
  */
 public enum LogLevel {
-    /** Debug-level log. */
+    /** 调试级别日志。 */
     DEBUG("debug"),
-    /** Info-level log. */
+    /** 普通信息级别日志。 */
     INFO("info"),
-    /** Warning-level log. */
+    /** 警告级别日志。 */
     WARN("warn"),
-    /** Error-level log. */
+    /** 错误级别日志。 */
     ERROR("error");
 
     private final String value;
@@ -20,19 +20,20 @@ public enum LogLevel {
     }
 
     /**
-     * Returns the wire string representation.
+     * 返回协议线格式字符串。
      *
-     * @return wire value
+     * @return 线格式枚举值
      */
     public String getValue() {
         return value;
     }
 
     /**
-     * Resolves a {@link LogLevel} from its wire string value.
+     * 根据协议线格式字符串解析对应的 {@link LogLevel} 枚举常量。
      *
-     * @param value wire value (may be {@code null})
-     * @return matching enum constant, or {@code null} if {@code value} is {@code null}
+     * @param value 线格式字符串（允许为 {@code null}）
+     * @return 匹配的枚举常量；当 {@code value} 为 {@code null} 时返回 {@code null}
+     * @throws IllegalArgumentException 当传入未知级别字符串时抛出
      */
     public static LogLevel fromValue(String value) {
         if (value == null) {

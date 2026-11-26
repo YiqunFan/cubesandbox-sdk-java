@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for connecting to a sandbox via {@code POST /v2/sandboxes/{sandboxId}/connect}.
+ * {@code POST /v2/sandboxes/{sandboxId}/connect} V2 连接（或唤醒）沙箱请求体。
  */
 public class ConnectSandboxV2Request {
     private Integer timeout;
     private Boolean memory;
 
     /**
-     * Creates an empty {@link ConnectSandboxV2Request}.
+     * 创建空的 {@link ConnectSandboxV2Request} 实例。
      */
     public ConnectSandboxV2Request() {
     }
@@ -20,17 +20,17 @@ public class ConnectSandboxV2Request {
         this.memory = builder.memory;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return idle timeout in seconds */
+    /** @return 空闲超时时间（单位：秒） */
     public Integer getTimeout() {
         return timeout;
     }
 
-    /** @return whether to resume from the memory snapshot (defaults to {@code true}) */
+    /** @return 唤醒已暂停沙箱时是否从内存快照恢复（服务端默认 {@code true}） */
     public Boolean getMemory() {
         return memory;
     }
@@ -56,7 +56,7 @@ public class ConnectSandboxV2Request {
         return "ConnectSandboxV2Request{timeout=" + timeout + ", memory=" + memory + '}';
     }
 
-    /** Builder for {@link ConnectSandboxV2Request}. */
+    /** {@link ConnectSandboxV2Request} 的建造器。 */
     public static final class Builder {
         private Integer timeout;
         private Boolean memory;
@@ -64,19 +64,25 @@ public class ConnectSandboxV2Request {
         private Builder() {
         }
 
-        /** @param timeout idle timeout in seconds @return this builder */
+        /**
+         * @param timeout 空闲超时秒数
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @param memory resume from memory snapshot flag @return this builder */
+        /**
+         * @param memory 是否从内存快照恢复
+         * @return 当前建造器
+         */
         public Builder memory(Boolean memory) {
             this.memory = memory;
             return this;
         }
 
-        /** @return a new {@link ConnectSandboxV2Request} */
+        /** @return 新的 {@link ConnectSandboxV2Request} 实例 */
         public ConnectSandboxV2Request build() {
             return new ConnectSandboxV2Request(this);
         }

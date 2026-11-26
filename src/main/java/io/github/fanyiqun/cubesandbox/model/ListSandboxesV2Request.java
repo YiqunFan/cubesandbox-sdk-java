@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Query parameters for listing sandboxes via {@code GET /v2/sandboxes}.
+ * {@code GET /v2/sandboxes} V2 分页查询沙箱列表请求参数。
  */
 public class ListSandboxesV2Request {
     private String metadata;
@@ -12,7 +12,7 @@ public class ListSandboxesV2Request {
     private Integer limit;
 
     /**
-     * Creates an empty {@link ListSandboxesV2Request}.
+     * 创建空的 {@link ListSandboxesV2Request} 实例。
      */
     public ListSandboxesV2Request() {
     }
@@ -24,27 +24,27 @@ public class ListSandboxesV2Request {
         this.limit = builder.limit;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return metadata query string filter ({@code key=value} pairs joined by {@code &}) */
+    /** @return 元数据过滤查询串（形如 {@code key=value}，多条件以 {@code &} 拼接） */
     public String getMetadata() {
         return metadata;
     }
 
-    /** @return comma-separated sandbox states ({@code running}, {@code paused}, {@code pausing}, {@code unknown}) */
+    /** @return 逗号分隔的状态过滤条件（{@code running}、{@code paused}、{@code pausing}、{@code unknown}） */
     public String getState() {
         return state;
     }
 
-    /** @return pagination cursor from previous {@code x-next-token} response header */
+    /** @return 上一页响应头 {@code x-next-token} 返回的分页游标 */
     public String getNextToken() {
         return nextToken;
     }
 
-    /** @return maximum number of items per page */
+    /** @return 单页最大返回条数 */
     public Integer getLimit() {
         return limit;
     }
@@ -78,7 +78,7 @@ public class ListSandboxesV2Request {
                 '}';
     }
 
-    /** Builder for {@link ListSandboxesV2Request}. */
+    /** {@link ListSandboxesV2Request} 的建造器。 */
     public static final class Builder {
         private String metadata;
         private String state;
@@ -88,31 +88,43 @@ public class ListSandboxesV2Request {
         private Builder() {
         }
 
-        /** @param metadata metadata filter string @return this builder */
+        /**
+         * @param metadata 元数据过滤字符串
+         * @return 当前建造器
+         */
         public Builder metadata(String metadata) {
             this.metadata = metadata;
             return this;
         }
 
-        /** @param state comma-separated state filter @return this builder */
+        /**
+         * @param state 逗号分隔的沙箱状态过滤串
+         * @return 当前建造器
+         */
         public Builder state(String state) {
             this.state = state;
             return this;
         }
 
-        /** @param nextToken continuation token @return this builder */
+        /**
+         * @param nextToken 下一页游标令牌
+         * @return 当前建造器
+         */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
             return this;
         }
 
-        /** @param limit page size limit @return this builder */
+        /**
+         * @param limit 单页条数上限
+         * @return 当前建造器
+         */
         public Builder limit(Integer limit) {
             this.limit = limit;
             return this;
         }
 
-        /** @return a new {@link ListSandboxesV2Request} */
+        /** @return 新的 {@link ListSandboxesV2Request} 实例 */
         public ListSandboxesV2Request build() {
             return new ListSandboxesV2Request(this);
         }

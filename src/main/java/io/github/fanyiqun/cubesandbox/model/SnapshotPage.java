@@ -5,14 +5,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Paginated snapshot listing result containing items and an optional {@code x-next-token} cursor.
+ * {@code GET /snapshots} 快照分页查询结果，封装当前页数据列表及来自响应头 {@code x-next-token} 的游标。
  */
 public class SnapshotPage {
     private List<SnapshotListItem> snapshots;
     private String nextToken;
 
     /**
-     * Creates an empty {@link SnapshotPage}.
+     * 创建空的 {@link SnapshotPage} 实例。
      */
     public SnapshotPage() {
     }
@@ -22,17 +22,17 @@ public class SnapshotPage {
         this.nextToken = builder.nextToken;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return unmodifiable list of snapshot items on this page */
+    /** @return 当前页快照条目不可变列表 */
     public List<SnapshotListItem> getSnapshots() {
         return snapshots == null ? Collections.emptyList() : Collections.unmodifiableList(snapshots);
     }
 
-    /** @return pagination cursor for the next page, or {@code null} on the last page */
+    /** @return 提取自响应头 {@code x-next-token} 的下一页分页游标；最后一页时返回 {@code null} */
     public String getNextToken() {
         return nextToken;
     }
@@ -58,7 +58,7 @@ public class SnapshotPage {
         return "SnapshotPage{snapshots=" + snapshots + ", nextToken='" + nextToken + "'}";
     }
 
-    /** Builder for {@link SnapshotPage}. */
+    /** {@link SnapshotPage} 的建造器。 */
     public static final class Builder {
         private List<SnapshotListItem> snapshots;
         private String nextToken;
@@ -66,19 +66,25 @@ public class SnapshotPage {
         private Builder() {
         }
 
-        /** @param snapshots page items @return this builder */
+        /**
+         * @param snapshots 当前页快照列表
+         * @return 当前建造器
+         */
         public Builder snapshots(List<SnapshotListItem> snapshots) {
             this.snapshots = snapshots;
             return this;
         }
 
-        /** @param nextToken continuation token @return this builder */
+        /**
+         * @param nextToken 下一页游标
+         * @return 当前建造器
+         */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
             return this;
         }
 
-        /** @return a new {@link SnapshotPage} */
+        /** @return 新的 {@link SnapshotPage} 实例 */
         public SnapshotPage build() {
             return new SnapshotPage(this);
         }

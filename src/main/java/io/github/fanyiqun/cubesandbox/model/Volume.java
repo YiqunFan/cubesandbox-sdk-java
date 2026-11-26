@@ -3,14 +3,14 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Persistent volume descriptor returned in volume listing responses.
+ * {@code GET /volumes} 列表接口返回的持久化卷基础描述符。
  */
 public class Volume {
     private String volumeId;
     private String name;
 
     /**
-     * Creates an empty {@link Volume}.
+     * 创建空的 {@link Volume} 实例。
      */
     public Volume() {
     }
@@ -20,17 +20,17 @@ public class Volume {
         this.name = builder.name;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return volume identifier */
+    /** @return 持久化卷唯一标识 ID */
     public String getVolumeId() {
         return volumeId;
     }
 
-    /** @return volume name */
+    /** @return 持久化卷名称 */
     public String getName() {
         return name;
     }
@@ -56,7 +56,7 @@ public class Volume {
         return "Volume{volumeId='" + volumeId + "', name='" + name + "'}";
     }
 
-    /** Builder for {@link Volume}. */
+    /** {@link Volume} 的建造器。 */
     public static final class Builder {
         private String volumeId;
         private String name;
@@ -64,19 +64,25 @@ public class Volume {
         private Builder() {
         }
 
-        /** @param volumeId volume ID @return this builder */
+        /**
+         * @param volumeId 卷 ID
+         * @return 当前建造器
+         */
         public Builder volumeId(String volumeId) {
             this.volumeId = volumeId;
             return this;
         }
 
-        /** @param name volume name @return this builder */
+        /**
+         * @param name 卷名称
+         * @return 当前建造器
+         */
         public Builder name(String name) {
             this.name = name;
             return this;
         }
 
-        /** @return a new {@link Volume} */
+        /** @return 新的 {@link Volume} 实例 */
         public Volume build() {
             return new Volume(this);
         }

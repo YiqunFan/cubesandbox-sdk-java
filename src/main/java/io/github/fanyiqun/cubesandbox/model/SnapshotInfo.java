@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Snapshot information returned by {@code POST /sandboxes/{sandboxId}/snapshots}.
+ * {@code POST /sandboxes/{sandboxId}/snapshots} 创建快照后返回的快照信息。
  */
 public class SnapshotInfo {
     private String snapshotId;
@@ -15,7 +15,7 @@ public class SnapshotInfo {
     private String remoteStatus;
 
     /**
-     * Creates an empty {@link SnapshotInfo}.
+     * 创建空的 {@link SnapshotInfo} 实例。
      */
     public SnapshotInfo() {
     }
@@ -28,32 +28,32 @@ public class SnapshotInfo {
         this.remoteStatus = builder.remoteStatus;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return snapshot identifier */
+    /** @return 快照唯一标识 ID */
     public String getSnapshotId() {
         return snapshotId;
     }
 
-    /** @return unmodifiable list of snapshot names, or {@code null} */
+    /** @return 快照别名/名称不可变列表，未设置时返回 {@code null} */
     public List<String> getNames() {
         return names == null ? null : Collections.unmodifiableList(names);
     }
 
-    /** @return snapshot artifact mode */
+    /** @return 快照制品模式 */
     public SnapshotMode getMode() {
         return mode;
     }
 
-    /** @return CoW backend ({@code "xfs"} | {@code "s3"}) */
+    /** @return CoW 后端（{@code "xfs"} | {@code "s3"}） */
     public String getBackend() {
         return backend;
     }
 
-    /** @return S3 sync status ({@code pending|running|ready|failed}), or {@code null} */
+    /** @return 远端 S3 同步状态（{@code pending|running|ready|failed}），未启用同步时返回 {@code null} */
     public String getRemoteStatus() {
         return remoteStatus;
     }
@@ -89,7 +89,7 @@ public class SnapshotInfo {
                 '}';
     }
 
-    /** Builder for {@link SnapshotInfo}. */
+    /** {@link SnapshotInfo} 的建造器。 */
     public static final class Builder {
         private String snapshotId;
         private List<String> names;
@@ -100,37 +100,52 @@ public class SnapshotInfo {
         private Builder() {
         }
 
-        /** @param snapshotId snapshot ID @return this builder */
+        /**
+         * @param snapshotId 快照 ID
+         * @return 当前建造器
+         */
         public Builder snapshotId(String snapshotId) {
             this.snapshotId = snapshotId;
             return this;
         }
 
-        /** @param names snapshot names @return this builder */
+        /**
+         * @param names 快照名称列表
+         * @return 当前建造器
+         */
         public Builder names(List<String> names) {
             this.names = names;
             return this;
         }
 
-        /** @param mode snapshot mode @return this builder */
+        /**
+         * @param mode 快照模式
+         * @return 当前建造器
+         */
         public Builder mode(SnapshotMode mode) {
             this.mode = mode;
             return this;
         }
 
-        /** @param backend CoW backend @return this builder */
+        /**
+         * @param backend CoW 后端
+         * @return 当前建造器
+         */
         public Builder backend(String backend) {
             this.backend = backend;
             return this;
         }
 
-        /** @param remoteStatus remote S3 sync status @return this builder */
+        /**
+         * @param remoteStatus 远端 S3 同步状态
+         * @return 当前建造器
+         */
         public Builder remoteStatus(String remoteStatus) {
             this.remoteStatus = remoteStatus;
             return this;
         }
 
-        /** @return a new {@link SnapshotInfo} */
+        /** @return 新的 {@link SnapshotInfo} 实例 */
         public SnapshotInfo build() {
             return new SnapshotInfo(this);
         }

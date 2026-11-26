@@ -12,12 +12,21 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Converts between public snapshot DTOs and generated OpenAPI models.
+ * 快照领域模型适配器，负责快照创建、列表与回滚 DTO 在门面层与生成层之间的双向转换。
  */
 public final class SnapshotAdapter {
     private SnapshotAdapter() {
     }
 
+    /**
+     * 将门面层创建快照请求转换为生成层 {@link CreateSnapshotRequest}。
+     *
+     * <p>仅对非 {@code null} 字段调用 setter，使未设置字段在生成层保持 {@code JsonNullable.undefined()}
+     * 而不被序列化为显式 {@code null}。</p>
+     *
+     * @param src 门面层创建快照请求（可为 {@code null}）
+     * @return 生成层请求对象
+     */
     public static CreateSnapshotRequest toGenerated(io.github.fanyiqun.cubesandbox.model.CreateSnapshotRequest src) {
         CreateSnapshotRequest target = new CreateSnapshotRequest();
         if (src == null) {
@@ -41,6 +50,13 @@ public final class SnapshotAdapter {
         return target;
     }
 
+    /**
+     * 将门面层回滚请求转换为生成层 {@link RollbackRequest}。
+     *
+     * @param src 门面层回滚请求（不可为 {@code null}）
+     * @return 生成层回滚请求
+     * @throws IllegalArgumentException 当 {@code src} 为 {@code null} 时抛出
+     */
     public static RollbackRequest toGenerated(RollbackSandboxRequest src) {
         if (src == null) {
             throw new IllegalArgumentException("RollbackSandboxRequest must not be null");
@@ -53,6 +69,12 @@ public final class SnapshotAdapter {
         return target;
     }
 
+    /**
+     * 将生成层 {@link SnapshotInfo} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.SnapshotInfo}。
+     *
+     * @param src 生成层快照信息（可为 {@code null}）
+     * @return 门面层快照信息；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.SnapshotInfo fromGenerated(SnapshotInfo src) {
         if (src == null) {
             return null;
@@ -66,6 +88,12 @@ public final class SnapshotAdapter {
                 .build();
     }
 
+    /**
+     * 将生成层 {@link SnapshotListItem} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.SnapshotListItem}。
+     *
+     * @param src 生成层快照列表项（可为 {@code null}）
+     * @return 门面层快照列表项；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.SnapshotListItem fromGenerated(SnapshotListItem src) {
         if (src == null) {
             return null;
@@ -83,6 +111,12 @@ public final class SnapshotAdapter {
                 .build();
     }
 
+    /**
+     * 批量将生成层快照列表转换为门面层列表。
+     *
+     * @param src 生成层快照列表（为 {@code null} 时返回空不可变列表）
+     * @return 门面层快照列表
+     */
     public static List<io.github.fanyiqun.cubesandbox.model.SnapshotListItem> fromGeneratedList(List<SnapshotListItem> src) {
         if (src == null) {
             return Collections.emptyList();
@@ -90,6 +124,12 @@ public final class SnapshotAdapter {
         return src.stream().map(SnapshotAdapter::fromGenerated).toList();
     }
 
+    /**
+     * 将生成层 {@link RollbackResponse} 转换为门面层 {@link io.github.fanyiqun.cubesandbox.model.RollbackResponse}。
+     *
+     * @param src 生成层回滚响应（可为 {@code null}）
+     * @return 门面层回滚响应；输入为 {@code null} 时返回 {@code null}
+     */
     public static io.github.fanyiqun.cubesandbox.model.RollbackResponse fromGenerated(RollbackResponse src) {
         if (src == null) {
             return null;

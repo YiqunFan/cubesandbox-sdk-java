@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Persistent volume mount attachment inside a sandbox.
+ * 沙箱内持久化卷挂载配置项。
  */
 public class SandboxVolumeMount {
     private String name;
@@ -11,7 +11,7 @@ public class SandboxVolumeMount {
     private Boolean readOnly;
 
     /**
-     * Creates an empty {@link SandboxVolumeMount}.
+     * 创建空的 {@link SandboxVolumeMount} 实例。
      */
     public SandboxVolumeMount() {
     }
@@ -23,36 +23,36 @@ public class SandboxVolumeMount {
     }
 
     /**
-     * Returns a new builder for {@link SandboxVolumeMount}.
+     * 返回 {@link SandboxVolumeMount} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Returns the volume name.
+     * 返回要挂载的持久化卷名称。
      *
-     * @return volume name
+     * @return 卷名称
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Returns the mount path inside the sandbox.
+     * 返回挂载到沙箱容器内的目标目录路径。
      *
-     * @return mount path
+     * @return 沙箱内挂载路径
      */
     public String getPath() {
         return path;
     }
 
     /**
-     * Returns whether the volume is mounted read-only.
+     * 返回是否以只读模式挂载该卷。
      *
-     * @return read-only flag, or {@code null} if server default applies
+     * @return 只读标志，未指定（采用服务端默认）时返回 {@code null}
      */
     public Boolean getReadOnly() {
         return readOnly;
@@ -86,7 +86,7 @@ public class SandboxVolumeMount {
     }
 
     /**
-     * Builder for {@link SandboxVolumeMount}.
+     * {@link SandboxVolumeMount} 的建造器。
      */
     public static final class Builder {
         private String name;
@@ -97,10 +97,10 @@ public class SandboxVolumeMount {
         }
 
         /**
-         * Sets the volume name.
+         * 设置持久化卷名称。
          *
-         * @param name volume name
-         * @return this builder
+         * @param name 卷名称
+         * @return 当前建造器
          */
         public Builder name(String name) {
             this.name = name;
@@ -108,10 +108,10 @@ public class SandboxVolumeMount {
         }
 
         /**
-         * Sets the mount path inside the sandbox.
+         * 设置沙箱内的目标挂载路径。
          *
-         * @param path mount path
-         * @return this builder
+         * @param path 挂载路径
+         * @return 当前建造器
          */
         public Builder path(String path) {
             this.path = path;
@@ -119,10 +119,10 @@ public class SandboxVolumeMount {
         }
 
         /**
-         * Sets whether to mount the volume read-only.
+         * 设置是否只读挂载。
          *
-         * @param readOnly read-only flag
-         * @return this builder
+         * @param readOnly 只读标志
+         * @return 当前建造器
          */
         public Builder readOnly(Boolean readOnly) {
             this.readOnly = readOnly;
@@ -130,9 +130,9 @@ public class SandboxVolumeMount {
         }
 
         /**
-         * Builds the {@link SandboxVolumeMount}.
+         * 构建 {@link SandboxVolumeMount} 实例。
          *
-         * @return a new {@link SandboxVolumeMount}
+         * @return 新的 {@link SandboxVolumeMount} 实例
          */
         public SandboxVolumeMount build() {
             return new SandboxVolumeMount(this);

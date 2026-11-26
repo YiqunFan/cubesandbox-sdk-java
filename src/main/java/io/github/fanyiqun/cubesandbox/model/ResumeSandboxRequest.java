@@ -3,9 +3,9 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Request body for resuming a paused sandbox via {@code POST /sandboxes/{sandboxId}/resume}.
+ * {@code POST /sandboxes/{sandboxId}/resume} 恢复已暂停沙箱的请求体。
  *
- * @deprecated Prefer {@link ConnectSandboxRequest} / {@code connect} instead.
+ * @deprecated 请优先使用 {@link ConnectSandboxRequest} / {@code connect} 接口。
  */
 @Deprecated
 public class ResumeSandboxRequest {
@@ -13,7 +13,7 @@ public class ResumeSandboxRequest {
     private Integer timeout;
 
     /**
-     * Creates an empty {@link ResumeSandboxRequest}.
+     * 创建空的 {@link ResumeSandboxRequest} 实例。
      */
     public ResumeSandboxRequest() {
     }
@@ -23,17 +23,17 @@ public class ResumeSandboxRequest {
         this.timeout = builder.timeout;
     }
 
-    /** @return a new builder instance */
+    /** @return 新的建造器实例 */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return auto-pause flag */
+    /** @return 恢复后超时时是否自动暂停 */
     public Boolean getAutoPause() {
         return autoPause;
     }
 
-    /** @return idle timeout in seconds */
+    /** @return 恢复后的空闲超时时间（单位：秒） */
     public Integer getTimeout() {
         return timeout;
     }
@@ -59,7 +59,7 @@ public class ResumeSandboxRequest {
         return "ResumeSandboxRequest{autoPause=" + autoPause + ", timeout=" + timeout + '}';
     }
 
-    /** Builder for {@link ResumeSandboxRequest}. */
+    /** {@link ResumeSandboxRequest} 的建造器。 */
     public static final class Builder {
         private Boolean autoPause;
         private Integer timeout;
@@ -67,19 +67,25 @@ public class ResumeSandboxRequest {
         private Builder() {
         }
 
-        /** @param autoPause auto-pause flag @return this builder */
+        /**
+         * @param autoPause 是否启用自动暂停
+         * @return 当前建造器
+         */
         public Builder autoPause(Boolean autoPause) {
             this.autoPause = autoPause;
             return this;
         }
 
-        /** @param timeout idle timeout in seconds @return this builder */
+        /**
+         * @param timeout 空闲超时秒数
+         * @return 当前建造器
+         */
         public Builder timeout(Integer timeout) {
             this.timeout = timeout;
             return this;
         }
 
-        /** @return a new {@link ResumeSandboxRequest} */
+        /** @return 新的 {@link ResumeSandboxRequest} 实例 */
         public ResumeSandboxRequest build() {
             return new ResumeSandboxRequest(this);
         }

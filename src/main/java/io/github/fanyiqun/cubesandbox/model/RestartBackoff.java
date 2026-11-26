@@ -3,7 +3,7 @@ package io.github.fanyiqun.cubesandbox.model;
 import java.util.Objects;
 
 /**
- * Backoff configuration between sandbox restarts.
+ * 沙箱容器自动重启之间的指数退避配置。
  */
 public class RestartBackoff {
     private Integer initialIntervalSecond;
@@ -14,7 +14,7 @@ public class RestartBackoff {
     private Integer stableDurationSecond;
 
     /**
-     * Creates an empty {@link RestartBackoff}.
+     * 创建空的 {@link RestartBackoff} 实例。
      */
     public RestartBackoff() {
     }
@@ -29,40 +29,64 @@ public class RestartBackoff {
     }
 
     /**
-     * Returns a new builder for {@link RestartBackoff}.
+     * 返回 {@link RestartBackoff} 建造器。
      *
-     * @return a new builder instance
+     * @return 新的建造器实例
      */
     public static Builder builder() {
         return new Builder();
     }
 
-    /** @return initial backoff interval in seconds */
+    /**
+     * 返回初始重启退避间隔（单位：秒）。
+     *
+     * @return 初始退避间隔（秒）
+     */
     public Integer getInitialIntervalSecond() {
         return initialIntervalSecond;
     }
 
-    /** @return jitter factor */
+    /**
+     * 返回退避随机抖动系数。
+     *
+     * @return 抖动因子
+     */
     public Double getJitter() {
         return jitter;
     }
 
-    /** @return maximum backoff interval in seconds */
+    /**
+     * 返回最大退避等待间隔上限（单位：秒）。
+     *
+     * @return 最大退避间隔（秒）
+     */
     public Integer getMaxIntervalSecond() {
         return maxIntervalSecond;
     }
 
-    /** @return maximum restart count ({@code 0} means unlimited) */
+    /**
+     * 返回最大自动重启次数限制（{@code 0} 表示不限次数）。
+     *
+     * @return 最大重启次数
+     */
     public Integer getMaxRestarts() {
         return maxRestarts;
     }
 
-    /** @return exponential backoff multiplier */
+    /**
+     * 返回指数退避乘数因子。
+     *
+     * @return 退避乘数
+     */
     public Double getMultiplier() {
         return multiplier;
     }
 
-    /** @return duration in seconds after which restart count resets */
+    /**
+     * 返回沙箱稳定运行多久后重置重启计数（单位：秒）。
+     *
+     * @return 稳定重置时长（秒）
+     */
     public Integer getStableDurationSecond() {
         return stableDurationSecond;
     }
@@ -101,7 +125,7 @@ public class RestartBackoff {
     }
 
     /**
-     * Builder for {@link RestartBackoff}.
+     * {@link RestartBackoff} 的建造器。
      */
     public static final class Builder {
         private Integer initialIntervalSecond;
@@ -114,43 +138,61 @@ public class RestartBackoff {
         private Builder() {
         }
 
-        /** @param initialIntervalSecond initial interval in seconds @return this builder */
+        /**
+         * @param initialIntervalSecond 初始退避间隔（秒）
+         * @return 当前建造器
+         */
         public Builder initialIntervalSecond(Integer initialIntervalSecond) {
             this.initialIntervalSecond = initialIntervalSecond;
             return this;
         }
 
-        /** @param jitter jitter factor @return this builder */
+        /**
+         * @param jitter 随机抖动系数
+         * @return 当前建造器
+         */
         public Builder jitter(Double jitter) {
             this.jitter = jitter;
             return this;
         }
 
-        /** @param maxIntervalSecond maximum interval in seconds @return this builder */
+        /**
+         * @param maxIntervalSecond 最大退避间隔（秒）
+         * @return 当前建造器
+         */
         public Builder maxIntervalSecond(Integer maxIntervalSecond) {
             this.maxIntervalSecond = maxIntervalSecond;
             return this;
         }
 
-        /** @param maxRestarts maximum restart count @return this builder */
+        /**
+         * @param maxRestarts 最大重启次数（{@code 0} 表示无限制）
+         * @return 当前建造器
+         */
         public Builder maxRestarts(Integer maxRestarts) {
             this.maxRestarts = maxRestarts;
             return this;
         }
 
-        /** @param multiplier backoff multiplier @return this builder */
+        /**
+         * @param multiplier 指数退避乘数
+         * @return 当前建造器
+         */
         public Builder multiplier(Double multiplier) {
             this.multiplier = multiplier;
             return this;
         }
 
-        /** @param stableDurationSecond stable duration in seconds @return this builder */
+        /**
+         * @param stableDurationSecond 重置计数所需的稳定运行时长（秒）
+         * @return 当前建造器
+         */
         public Builder stableDurationSecond(Integer stableDurationSecond) {
             this.stableDurationSecond = stableDurationSecond;
             return this;
         }
 
-        /** @return a new {@link RestartBackoff} */
+        /** @return 新的 {@link RestartBackoff} 实例 */
         public RestartBackoff build() {
             return new RestartBackoff(this);
         }
